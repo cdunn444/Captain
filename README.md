@@ -18,15 +18,27 @@ confirms requests and runs the day's schedule from the same app.
   grid (booked slots are visible across all clients, so requests never collide)
   → request → pending confirmation. After booking, a contextual cross-sell:
   a charter offers provisioning, a fishing trip offers a post-trip detail.
-- **Trips** — upcoming requests with status chips (pending / confirmed /
-  declined), cancellation, and past history.
+- **Trips** — upcoming requests with status chips (pending / proposed /
+  confirmed / declined), cancellation with an optional message to the crew,
+  past history, the assigned crew member on confirmed bookings ("Your captain —
+  James Doyle"), and one-tap **Add to calendar** (Google Calendar link or
+  Apple/.ics download).
 
 **For the firm** (switch to Management in Settings):
 
-- **Requests** — a queue of pending bookings across all clients with
-  one-tap Confirm / Decline.
+- **Requests** — a queue of pending bookings across all clients. Confirming
+  expands into a crew picker, so accept-and-assign is one gesture. Below it:
+  bookings awaiting client confirmation (withdrawable), and a collapsed log of
+  recent cancellations with the client's stated reason.
 - **Schedule** — a 7-day harbor calendar with a per-day timeline of every
-  booking, color-coded by client, pending requests dashed.
+  booking, color-coded by client, pending requests dashed, assigned crew on
+  each block (unassigned confirmed work is flagged). Tapping a block opens a
+  detail sheet to assign/reassign crew or cancel with a message.
+- **Book** — manual bookings for the white-glove path: a client calls or
+  stops by the dock, the firm enters the booking on their behalf (pick client
+  → service → time). It holds the slot immediately and the client is asked to
+  confirm in their app. Declines, cancels, and withdrawals all carry an
+  optional "why" shown to the other party.
 
 Weather rules are the upsell engine: rough water sells dockside detailing,
 rain sells provisioning, calm clear evenings sell sunset cruises, light chop
@@ -66,6 +78,18 @@ the role toggle for real sign-in — touches no UI code.
 Weather is live (Open-Meteo, keyless, fetched client-side and cached for 30
 minutes; stale readings are served if the API is unreachable, and the app
 degrades to schedule-based upsells with no forecast at all).
+
+## Roadmap: the backend phase
+
+Two headline features are blocked on shared data + a server (Supabase or
+Firebase slot in behind the existing `store` API):
+
+- **Push notifications** — "your booking was confirmed" on a locked phone.
+  Installed PWAs support Web Push on iOS (16.4+) and Android, so nothing in
+  the current build blocks it; it just needs a push server and real accounts.
+- **Two-way Google Calendar sync** — events that appear, update, and cancel
+  themselves in the client's calendar (OAuth + server-held tokens). Until
+  then, the per-booking Add-to-calendar links cover the everyday need.
 
 ## Layout
 

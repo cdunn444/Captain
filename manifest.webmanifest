@@ -1,0 +1,15 @@
+{
+  "name": "Captain",
+  "short_name": "Captain",
+  "description": "Concierge yacht services — book charters, cruises, and boat care in one place.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081020",
+  "theme_color": "#081020",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

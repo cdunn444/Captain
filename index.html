@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Captain</title>
+<meta name="description" content="Concierge yacht services — book charters, cruises, and boat care in one place.">
+<meta name="theme-color" content="#081020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Captain">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #081020;
+  --surface: #0e1a2e;
+  --surface-2: #16263e;
+  --brass: #c8a45e;
+  --brass-bright: #e3c88a;
+  --brass-soft: rgba(200,164,94,.12);
+  --sea: #3d8fb5;
+  --ink: #f2f0e9;
+  --ink-2: #9aa8bc;
+  --ink-3: #5c6b82;
+  --line: rgba(242,240,233,.08);
+  --good: #4fc78f;
+  --warn: #e0a83c;
+  --bad: #e06c5f;
+  --headline: "Marcellus", "Palatino", "Palatino Linotype", Georgia, serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { height: 100%; }
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background:
+    radial-gradient(90% 40% at 80% -5%, rgba(200,164,94,.13), transparent 60%),
+    radial-gradient(70% 35% at 10% 25%, rgba(61,143,181,.09), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100%;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  -webkit-font-smoothing: antialiased;
+}
+header.app {
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 8px;
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+header.app h1 {
+  font-family: var(--headline); font-weight: 400; font-size: 28px; letter-spacing: .04em;
+}
+header.app h1 .tick { color: var(--brass); }
+header.app .where {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+}
+header.app .where.mgmt { color: var(--brass); }
+main {
+  padding: 4px 16px calc(env(safe-area-inset-bottom, 0px) + 96px);
+  max-width: 520px; margin: 0 auto;
+}
+.hidden { display: none !important; }
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .card {
+    background: rgba(14,26,46,.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+h3.label {
+  font-family: var(--body); font-size: 11px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
+  margin: 22px 4px 10px;
+}
+h3.label::after {
+  content: ""; display: block; width: 30px; height: 2px; background: var(--brass);
+  margin-top: 6px; border-radius: 1px;
+}
+.card h3.label { margin: 0 0 10px; }
+.muted { color: var(--ink-2); font-size: 13px; }
+.faint { color: var(--ink-3); font-size: 12px; }
+
+/* ---------- badges / chips ---------- */
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+  padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+}
+.badge.pending   { color: var(--warn); background: rgba(224,168,60,.13); }
+.badge.confirmed { color: var(--good); background: rgba(79,199,143,.12); }
+.badge.declined  { color: var(--bad);  background: rgba(224,108,95,.12); }
+.badge.cancelled { color: var(--ink-3); background: rgba(92,107,130,.15); }
+.badge.completed { color: var(--sea);  background: rgba(61,143,181,.14); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--body); font-size: 15px; font-weight: 600;
+  border: none; border-radius: 12px; padding: 13px 18px; cursor: pointer;
+  color: var(--bg); background: linear-gradient(160deg, var(--brass-bright), var(--brass));
+  width: 100%;
+}
+.btn:active { transform: scale(.98); }
+.btn.ghost {
+  background: transparent; color: var(--ink); border: 1px solid var(--line);
+}
+.btn.danger { background: transparent; color: var(--bad); border: 1px solid rgba(224,108,95,.4); }
+.btn.small { width: auto; padding: 9px 14px; font-size: 13px; border-radius: 10px; }
+.btnrow { display: flex; gap: 10px; }
+.btnrow .btn { flex: 1; }
+
+/* ---------- segmented control ---------- */
+.seg {
+  display: flex; background: var(--surface-2); border-radius: 11px; padding: 3px;
+  border: 1px solid var(--line);
+}
+.seg button {
+  flex: 1; border: none; background: transparent; color: var(--ink-2);
+  font-family: var(--body); font-size: 13px; font-weight: 600; padding: 8px 6px;
+  border-radius: 8px; cursor: pointer;
+}
+.seg button.on { background: var(--brass); color: var(--bg); }
+
+/* ---------- home ---------- */
+.greet { margin: 10px 4px 2px; }
+.greet h2 { font-family: var(--headline); font-weight: 400; font-size: 24px; letter-spacing: .01em; }
+.greet .sub { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.wx-top { display: flex; align-items: center; gap: 14px; }
+.wx-temp { font-family: var(--headline); font-size: 44px; line-height: 1; }
+.wx-cond { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+.wx-icon { width: 44px; height: 44px; color: var(--brass); flex: none; }
+.wx-icon svg { width: 100%; height: 100%; }
+.wx-rows { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+.wx-rows span { font-size: 12.5px; color: var(--ink-2); }
+.wx-rows b { color: var(--ink); font-weight: 600; }
+.upsell {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.upsell .head { font-family: var(--headline); font-size: 18px; letter-spacing: .01em; }
+.upsell .line { color: var(--ink-2); font-size: 13.5px; margin: 6px 0 12px; line-height: 1.45; }
+.bkrow {
+  display: flex; align-items: center; gap: 12px; padding: 11px 2px;
+}
+.bkrow + .bkrow { border-top: 1px solid var(--line); }
+.bkrow .when {
+  flex: none; width: 74px; font-size: 12.5px; color: var(--brass); font-weight: 600;
+}
+.bkrow .what { flex: 1; min-width: 0; }
+.bkrow .what .svc { font-size: 14.5px; font-weight: 600; }
+.bkrow .what .note { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.empty { text-align: center; color: var(--ink-3); font-size: 13.5px; padding: 22px 10px; line-height: 1.5; }
+
+/* ---------- book: tiles ---------- */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px; cursor: pointer; text-align: left; color: var(--ink); font-family: var(--body);
+}
+.tile:active { border-color: var(--brass); }
+.tile .ticon { width: 26px; height: 26px; color: var(--brass); margin-bottom: 10px; }
+.tile .ticon svg { width: 100%; height: 100%; }
+.tile .tname { font-size: 14.5px; font-weight: 600; letter-spacing: .01em; }
+.tile .tblurb { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.35; }
+.tile .tdur { font-size: 11px; color: var(--brass); margin-top: 8px; letter-spacing: .04em; }
+
+/* ---------- book: steps ---------- */
+.stephead { display: flex; align-items: center; gap: 10px; margin: 10px 0 14px; }
+.stephead .back {
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+  width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.stephead h2 { font-family: var(--headline); font-weight: 400; font-size: 20px; }
+.stephead .sub { font-size: 12px; color: var(--ink-3); }
+.datestrip {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none;
+}
+.datestrip::-webkit-scrollbar { display: none; }
+.dchip {
+  flex: none; width: 52px; padding: 9px 0 10px; border-radius: 13px; text-align: center;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
+  cursor: pointer; font-family: var(--body);
+}
+.dchip .dow { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.dchip .num { font-size: 17px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.dchip .dot { width: 4px; height: 4px; border-radius: 2px; background: var(--brass); margin: 4px auto 0; opacity: 0; }
+.dchip.today .dow { color: var(--brass); }
+.dchip.on { border-color: var(--brass); background: var(--brass-soft); }
+.dchip.on .dot { opacity: 1; }
+.dchip.hasdot .dot { opacity: 1; }
+.slotlist { display: flex; flex-direction: column; gap: 8px; }
+.slot {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+  padding: 13px 15px; cursor: pointer; color: var(--ink); font-family: var(--body); width: 100%;
+}
+.slot .t { font-size: 14.5px; font-weight: 600; }
+.slot .s { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--good); }
+.slot.open:active, .slot.sel { border-color: var(--brass); background: var(--brass-soft); }
+.slot.sel .s { color: var(--brass); }
+.slot.booked { opacity: .45; cursor: default; }
+.slot.booked .s { color: var(--ink-3); }
+.slot.off { opacity: .3; cursor: default; }
+.slot.off .s { color: var(--ink-3); }
+textarea.notes {
+  width: 100%; min-height: 74px; background: var(--surface-2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-family: var(--body);
+  font-size: 14px; resize: vertical; margin-top: 10px;
+}
+textarea.notes:focus { outline: none; border-color: var(--brass); }
+.sumrow { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+.sumrow + .sumrow { border-top: 1px solid var(--line); }
+.sumrow .k { color: var(--ink-2); }
+.sumrow .v { font-weight: 600; text-align: right; }
+.done-ic {
+  width: 58px; height: 58px; margin: 18px auto 12px; border-radius: 50%;
+  background: var(--brass-soft); color: var(--brass);
+  display: flex; align-items: center; justify-content: center;
+}
+.done-ic svg { width: 28px; height: 28px; }
+
+/* ---------- appointments ---------- */
+.appt { display: flex; gap: 14px; }
+.datechip {
+  flex: none; width: 52px; height: 56px; border-radius: 13px; background: var(--surface-2);
+  border: 1px solid var(--line); text-align: center; padding-top: 8px;
+}
+.datechip .mon { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.datechip .day { font-family: var(--headline); font-size: 21px; line-height: 1.2; }
+.appt .body { flex: 1; min-width: 0; }
+.appt .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.appt .svc { font-size: 15px; font-weight: 600; }
+.appt .time { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+.appt .note { font-size: 12px; color: var(--ink-3); margin-top: 5px; }
+.appt .actions { margin-top: 10px; }
+details.past summary {
+  list-style: none; cursor: pointer; color: var(--ink-2); font-size: 13px;
+  padding: 12px 4px; display: flex; align-items: center; gap: 8px;
+}
+details.past summary::-webkit-details-marker { display: none; }
+details.past summary .chev { transition: transform .15s; color: var(--ink-3); }
+details.past[open] summary .chev { transform: rotate(90deg); }
+.past .card { opacity: .74; }
+
+/* ---------- settings ---------- */
+.setrow { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; }
+.setrow + .setrow { border-top: 1px solid var(--line); }
+.setrow .k { font-size: 14px; }
+.setrow .k .d { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+.setrow .v { color: var(--ink-2); font-size: 13px; text-align: right; }
+select.picker {
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 10px; font-family: var(--body); font-size: 13px;
+}
+.toggle {
+  width: 44px; height: 26px; border-radius: 13px; background: var(--surface-2);
+  border: 1px solid var(--line); position: relative; opacity: .5;
+}
+.toggle::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--ink-3);
+}
+
+/* ---------- management: queue ---------- */
+.qcard .who { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.qcard .name { font-size: 15px; font-weight: 600; }
+.qcard .boat { font-size: 12px; color: var(--sea); }
+.qcard .req { font-size: 13.5px; margin-top: 7px; }
+.qcard .req b { color: var(--brass-bright); font-weight: 600; }
+.qcard .note { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; font-style: italic; }
+.qcard .ago { font-size: 11px; color: var(--ink-3); margin-top: 7px; }
+.qcard .btnrow { margin-top: 12px; }
+
+/* ---------- management: schedule timeline ---------- */
+.tl-wrap { position: relative; margin-top: 4px; }
+.tl {
+  position: relative; margin-left: 46px; border-left: 1px solid var(--line);
+}
+.tl .hour {
+  position: absolute; left: -46px; right: 0; border-top: 1px solid var(--line);
+}
+.tl .hour span {
+  position: absolute; top: -7px; left: 0; font-size: 10px; color: var(--ink-3); width: 40px;
+}
+.tl .blk {
+  position: absolute; left: 8px; right: 4px; border-radius: 10px; padding: 6px 10px;
+  background: var(--surface-2); border: 1px solid var(--line); border-left-width: 3px;
+  overflow: hidden; font-size: 12px;
+}
+.tl .blk .c { font-weight: 600; font-size: 12.5px; }
+.tl .blk .s { color: var(--ink-2); font-size: 11.5px; }
+.tl .blk.pending { border-style: dashed; background: rgba(224,168,60,.08); }
+.tl .blk.pending .s::after { content: " · pending"; color: var(--warn); }
+
+/* ---------- tab bar ---------- */
+nav.tabs {
+  position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  display: flex; border-radius: 20px; padding: 6px;
+  background: rgba(14,26,46,.9); border: 1px solid var(--line);
+  max-width: 488px; margin: 0 auto; z-index: 50;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  nav.tabs { background: rgba(14,26,46,.66); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+}
+nav.tabs button {
+  flex: 1; background: transparent; border: none; color: var(--ink-3); cursor: pointer;
+  font-family: var(--body); font-size: 10px; font-weight: 600; letter-spacing: .04em;
+  padding: 7px 2px 6px; border-radius: 14px; position: relative;
+}
+nav.tabs button svg { width: 21px; height: 21px; display: block; margin: 0 auto 3px; }
+nav.tabs button.on { color: var(--brass); background: var(--brass-soft); }
+nav.tabs .nbadge {
+  position: absolute; top: 3px; right: calc(50% - 19px);
+  min-width: 15px; height: 15px; border-radius: 8px; background: var(--bad); color: #fff;
+  font-size: 9.5px; line-height: 15px; padding: 0 4px;
+}
+
+/* ---------- toast ---------- */
+#toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+  padding: 11px 18px; border-radius: 12px; font-size: 13.5px; z-index: 60;
+  transition: opacity .2s, transform .2s; max-width: 86vw; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- pull to refresh ---------- */
+#ptr {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 50%;
+  transform: translateX(-50%) scale(.6); opacity: 0; z-index: 55;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2);
+  border: 1px solid var(--line); color: var(--brass);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .15s, transform .15s;
+}
+#ptr.show { opacity: 1; transform: translateX(-50%) scale(1); }
+#ptr.spin svg { animation: rot 0.8s linear infinite; }
+#ptr svg { width: 15px; height: 15px; }
+@keyframes rot { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="app">
+  <h1>Captain<span class="tick">.</span></h1>
+  <div class="where" id="hdr-where">Nantucket Harbor</div>
+</header>
+
+<main>
+  <div id="view-home"></div>
+  <div id="view-book" class="hidden"></div>
+  <div id="view-appts" class="hidden"></div>
+  <div id="view-settings" class="hidden"></div>
+  <div id="view-queue" class="hidden"></div>
+  <div id="view-sched" class="hidden"></div>
+</main>
+
+<nav class="tabs" id="tabs"></nav>
+<div id="toast"></div>
+<div id="ptr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+
+<script>
+'use strict';
+
+/* ================= config ================= */
+const MARINA = { name: 'Nantucket Harbor', lat: 41.2865, lon: -70.0955 };
+const DAY_START = '07:00', DAY_END = '21:00', SLOT_MIN = 60;
+const WX_TTL_MS = 30 * 60 * 1000;
+const APP_VER = '1.0.0';
+
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s == null ? '' : String(s);
+  return d.innerHTML;
+}
+function pad2(n) { return String(n).padStart(2, '0'); }
+function dstr(offsetDays = 0) {          // local YYYY-MM-DD — never toISOString (UTC shift)
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+const todayStr = () => dstr(0);
+function parseLocal(dateStr, timeStr = '00:00') {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const [hh, mm] = timeStr.split(':').map(Number);
+  return new Date(y, m - 1, d, hh, mm);
+}
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const fromMin = mins => `${pad2(Math.floor(mins / 60))}:${pad2(mins % 60)}`;
+function fmtTime(t) {
+  let [h, m] = t.split(':').map(Number);
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return m ? `${h}:${pad2(m)} ${ap}` : `${h} ${ap}`;
+}
+const fmtRange = (s, e) => `${fmtTime(s)} – ${fmtTime(e)}`;
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOWS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function fmtDate(dateStr) {
+  const d = parseLocal(dateStr);
+  return `${DOWS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
+}
+const DOW_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function dayWord(dateStr) {
+  if (dateStr === todayStr()) return 'today';
+  if (dateStr === dstr(1)) return 'tomorrow';
+  return 'on ' + DOW_FULL[parseLocal(dateStr).getDay()];
+}
+function ago(ms) {
+  const m = Math.max(1, Math.round((Date.now() - ms) / 60000));
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} hr ago`;
+  return `${Math.round(h / 24)} d ago`;
+}
+const uid = p => p + '_' + Math.random().toString(36).slice(2, 8);
+function haptic() { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ================= icons ================= */
+const IC = {
+  helm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.6"/><path d="M12 5.8V2.4M12 18.2v3.4M5.8 12H2.4M18.2 12h3.4M7.6 7.6 5.2 5.2M16.4 16.4l2.4 2.4M16.4 7.6l2.4-2.4M7.6 16.4l-2.4 2.4"/></svg>',
+  sunset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M17 16a5 5 0 0 0-10 0"/><path d="M12 4v3M4.9 8.9l2.1 2.1M19.1 8.9 17 11M2 16h2M20 16h2M3 20h18"/></svg>',
+  fish: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c2-3.5 5.2-5.5 9-5.5 2.5 0 4.5 1 6 2.5-1.5 4-4.5 6.5-8.5 6.5-2.7 0-4.9-1.2-6.5-3.5Z"/><path d="M6.5 12 2 8.5c.5 2 .5 5 0 7L6.5 12ZM16.5 10.5h.01"/></svg>',
+  lesson: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 8.5l10 4.5 10-4.5L12 4Z"/><path d="M6 10.7V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.3"/></svg>',
+  cleaning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4-1.5 6.5-5 7 3.5.5 5.5 3 5 7 .5-4 2.5-6.5 6-7-3.5-.5-5.5-3-6-7Z"/><path d="M5 4.5c.2 1.6-.6 2.6-2 2.8 1.4.2 2.2 1.2 2 2.8.2-1.6 1-2.6 2.4-2.8-1.4-.2-2.2-1.2-2.4-2.8ZM18.5 15c.2 1.9-.7 3-2.5 3.2 1.8.2 2.7 1.3 2.5 3.2.2-1.9 1.1-3 2.9-3.2-1.8-.2-2.7-1.3-2.9-3.2Z"/></svg>',
+  provisioning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>',
+  maintenance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.4 4.8L3 17.4a1.9 1.9 0 1 0 2.7 2.7l6-6.1a4 4 0 0 0 4.8-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>',
+  tender: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M12 3v5.4M12 15.6V21M3 12h5.4M15.6 12H21"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7 9 7"/><path d="M5 9v10.5h14V9"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9.2"/></svg>',
+  appts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 2.8V6M16 2.8V6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.5a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.5h4l.4-2.5a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2Z"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4.5"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/><path d="m5.5 13.5 1.8-8A2 2 0 0 1 9.2 4h5.6a2 2 0 0 1 1.9 1.5l1.8 8"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+  chev: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.5V2M12 22v-1.5M4 12H2.5M21.5 12H20M6.3 6.3 5.2 5.2M18.8 18.8l-1.1-1.1M17.7 6.3l1.1-1.1M5.2 18.8l1.1-1.1"/></svg>',
+  cloudsun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 5.5V4M6.6 7.6 5.5 6.5M16.4 7.6l1.1-1.1M8 11a3.8 3.8 0 0 1 7.4-1"/><path d="M7 19.5h9.5a3 3 0 0 0 .4-6 4.6 4.6 0 0 0-8.8-1.2A3.6 3.6 0 0 0 7 19.5Z"/></svg>',
+  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.5 19h10.7a3.8 3.8 0 0 0 .5-7.6 5.6 5.6 0 0 0-10.8-1.4A4.3 4.3 0 0 0 6.5 19Z"/></svg>',
+  fog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h16M2.5 13h19M4 17h16"/></svg>',
+  rain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14h10.7a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.9 5, 4.3 4.3 0 0 0 6.5 14Z"/><path d="M8 17l-1 3M12.5 17l-1 3M17 17l-1 3"/></svg>',
+  storm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13h10.7a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.9 4, 4.3 4.3 0 0 0 6.5 13Z"/><path d="m12.5 13-2.5 4h3l-2.5 4"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2.4 5 0"/><path d="M2 18c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2.4 5 0"/></svg>',
+};
+
+/* ================= services catalog ================= */
+const SERVICES = [
+  { id: 'charter', name: 'Private Charter', blurb: 'Captain & crew, your itinerary', icon: 'helm',
+    durations: [240, 480], leadHours: 24 },
+  { id: 'sunset', name: 'Sunset Cruise', blurb: 'Golden hour on the sound', icon: 'sunset',
+    durations: [120], leadHours: 2, eveningOnly: true },
+  { id: 'fishing', name: 'Fishing Outing', blurb: 'Stripers, blues & albies', icon: 'fish',
+    durations: [240, 360], leadHours: 12 },
+  { id: 'lesson', name: 'Boat-Use Lesson', blurb: 'Docking & handling practice', icon: 'lesson',
+    durations: [120], leadHours: 12 },
+  { id: 'cleaning', name: 'Cleaning & Detail', blurb: 'Washdown to full detail', icon: 'cleaning',
+    durations: [120, 180], leadHours: 12 },
+  { id: 'provisioning', name: 'Provisioning', blurb: 'Galley stocked & chilled', icon: 'provisioning',
+    durations: [60], leadHours: 4 },
+  { id: 'maintenance', name: 'Maintenance Check', blurb: 'Engine, systems & safety', icon: 'maintenance',
+    durations: [120], leadHours: 48 },
+  { id: 'tender', name: 'Tender & Toys', blurb: 'Tender rigged, toys aboard', icon: 'tender',
+    durations: [60], leadHours: 4 },
+];
+const svcById = id => SERVICES.find(s => s.id === id);
+const durLabel = m => m % 60 === 0 ? `${m / 60}h` : `${m}m`;
+
+/* cross-sells shown after a booking is placed */
+const CROSS_SELL = {
+  charter: { sell: 'provisioning', line: 'Most charters add provisioning — we stock the galley before you cast off.',
+    prefill: b => ({ date: b.date, start: fromMin(Math.max(toMin(DAY_START), toMin(b.start) - 120)) }) },
+  fishing: { sell: 'cleaning', line: 'After a day on the rips, have {boat} washed down and detailed.',
+    prefill: b => ({ date: b.date, start: toMin(b.end) + 120 <= toMin(DAY_END) ? b.end : null }) },
+  sunset: { sell: 'provisioning', line: 'Add wine and hors d’oeuvres — provisioned and chilled before you board.',
+    prefill: b => ({ date: b.date, start: fromMin(Math.max(toMin(DAY_START), toMin(b.start) - 120)) }) },
+  lesson: { sell: 'charter', line: 'Put the practice to work — charter with a captain aboard this weekend.',
+    prefill: b => { let d = parseLocal(b.date); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== 6 && d.getDay() !== 0);
+      return { date: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}` }; } },
+  tender: { sell: 'provisioning', line: 'Toys rigged — shall we stock the galley too?',
+    prefill: b => ({ date: b.date }) },
+};
+
+/* ================= store (localStorage now, backend-shaped for later) ================= */
+const DB_KEY = 'cap_db_v1', ROLE_KEY = 'cap_role_v1', ME_KEY = 'cap_client_v1', WX_KEY = 'cap_wx_v1';
+const DB_VERSION = 1;
+
+function seedDemo() {
+  const clients = [
+    { id: 'cl_ava', name: 'Ava Sinclair', boatName: 'Serendipity', boatType: "58' Azimut Flybridge", slip: 'A-14' },
+    { id: 'cl_marcus', name: 'Marcus Hale', boatName: 'Windlass II', boatType: "42' Boston Whaler", slip: 'B-07' },
+    { id: 'cl_elena', name: 'Elena Vargas', boatName: 'Mar Azul', boatType: "50' Prestige Motor Yacht", slip: 'A-02' },
+  ];
+  const mk = (clientId, serviceId, dOff, start, durationMin, status, notes = '', createdOffH = 20) => {
+    const end = fromMin(toMin(start) + durationMin);
+    return { id: uid('bk'), clientId, serviceId, date: dstr(dOff), start, end, durationMin,
+      status, notes, createdAt: Date.now() - createdOffH * 3600e3, upsellOf: null };
+  };
+  const bookings = [
+    // past — persisted confirmed derives to "completed" at read time
+    mk('cl_ava', 'sunset', -6, '18:00', 120, 'confirmed', 'Anniversary — champagne on ice'),
+    mk('cl_ava', 'cleaning', -3, '09:00', 180, 'confirmed', ''),
+    mk('cl_marcus', 'fishing', -8, '06:00', 360, 'confirmed', 'Great Point rips'),
+    mk('cl_elena', 'charter', -10, '10:00', 480, 'confirmed', 'Day trip to the Vineyard'),
+    mk('cl_ava', 'lesson', -4, '15:00', 120, 'declined', 'Instructor unavailable'),
+    mk('cl_ava', 'sunset', -2, '19:00', 120, 'cancelled', ''),
+    // today
+    mk('cl_ava', 'sunset', 0, '19:00', 120, 'confirmed', 'Party of 4'),
+    mk('cl_marcus', 'charter', 0, '10:00', 240, 'confirmed', '6 guests, swim stop at Coatue'),
+    mk('cl_elena', 'provisioning', 0, '08:00', 60, 'pending', 'Standing grocery list + rosé', 14),
+    // future
+    mk('cl_ava', 'cleaning', 1, '09:00', 120, 'pending', 'Before the weekend', 3),
+    mk('cl_ava', 'fishing', 3, '07:00', 360, 'confirmed', 'Two rods, live eels please'),
+    mk('cl_marcus', 'charter', 2, '10:00', 240, 'pending', 'Clients from the office', 6),
+    mk('cl_elena', 'lesson', 2, '15:00', 120, 'confirmed', ''),
+    mk('cl_elena', 'sunset', 5, '18:00', 120, 'pending', '', 1),
+  ];
+  return { version: DB_VERSION, seededAt: Date.now(), clients, bookings };
+}
+
+function _load() {
+  try {
+    const db = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+    if (db && db.version === DB_VERSION) return db;
+  } catch (e) {}
+  const db = seedDemo();
+  _save(db);
+  return db;
+}
+function _save(db) {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+}
+
+/* derived at read time — never persisted, so midnight needs no writes */
+function displayStatus(b) {
+  if (b.status === 'confirmed') {
+    const end = parseLocal(b.date, b.end);
+    if (end < new Date()) return 'completed';
+  }
+  return b.status;
+}
+
+const store = {
+  _db: null,
+  async init() { this._db = _load(); },
+  async listClients() { return this._db.clients; },
+  async getClient(id) { return this._db.clients.find(c => c.id === id) || null; },
+  async listBookings({ clientId, from, to } = {}) {
+    return this._db.bookings
+      .filter(b => (!clientId || b.clientId === clientId) && (!from || b.date >= from) && (!to || b.date <= to))
+      .slice()
+      .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+  },
+  async listPending() {
+    return this._db.bookings.filter(b => b.status === 'pending')
+      .slice().sort((a, b) => a.createdAt - b.createdAt);
+  },
+  async getAvailability(date, serviceId, durationMin) {
+    const svc = svcById(serviceId);
+    const blocking = this._db.bookings.filter(b =>
+      b.date === date && (b.status === 'pending' || b.status === 'confirmed'));
+    const now = new Date();
+    const slots = [];
+    const firstStart = svc.eveningOnly ? Math.max(toMin(DAY_START), 17 * 60) : toMin(DAY_START);
+    for (let m = firstStart; m + durationMin <= toMin(DAY_END); m += SLOT_MIN) {
+      const start = fromMin(m), end = fromMin(m + durationMin);
+      const hit = blocking.find(b => m < toMin(b.end) && toMin(b.start) < m + durationMin);
+      const startAt = parseLocal(date, start);
+      let state = 'open';
+      if (hit) state = 'booked';
+      else if (startAt <= now) state = 'past';
+      else if (startAt - now < svc.leadHours * 3600e3) state = 'lead';
+      slots.push({ start, end, state, by: hit ? hit.clientId : null });
+    }
+    return slots;
+  },
+  async createBooking({ clientId, serviceId, date, start, durationMin, notes, upsellOf }) {
+    // re-validate at write time — the slot may have been taken since it was rendered
+    // ('lead' is allowed: short notice is a preference, not a hard block)
+    const slots = await this.getAvailability(date, serviceId, durationMin);
+    const slot = slots.find(s => s.start === start);
+    if (!slot || slot.state === 'booked') throw new Error('slot_taken');
+    if (slot.state === 'past') throw new Error('slot_past');
+    const b = { id: uid('bk'), clientId, serviceId, date, start,
+      end: fromMin(toMin(start) + durationMin), durationMin,
+      status: 'pending', notes: notes || '', createdAt: Date.now(), upsellOf: upsellOf || null };
+    this._db.bookings.push(b);
+    _save(this._db);
+    return b;
+  },
+  async updateBookingStatus(id, status) {
+    const b = this._db.bookings.find(x => x.id === id);
+    if (!b) throw new Error('not_found');
+    b.status = status;
+    _save(this._db);
+    return b;
+  },
+  async resetDemo() {
+    try { localStorage.removeItem(DB_KEY); localStorage.removeItem(WX_KEY); } catch (e) {}
+    this._db = _load();
+  },
+};
+
+/* role & identity — become real auth when a backend lands */
+function getRole() { try { return localStorage.getItem(ROLE_KEY) || 'client'; } catch (e) { return 'client'; } }
+function setRole(r) { try { localStorage.setItem(ROLE_KEY, r); } catch (e) {} }
+function getMeId() { try { return localStorage.getItem(ME_KEY) || 'cl_ava'; } catch (e) { return 'cl_ava'; } }
+function setMeId(id) { try { localStorage.setItem(ME_KEY, id); } catch (e) {} }
+async function getMe() { return (await store.getClient(getMeId())) || (await store.listClients())[0]; }
+
+const CLIENT_COLORS = { cl_ava: '#3d8fb5', cl_marcus: '#4fc78f', cl_elena: '#c8a45e' };
+
+/* ================= weather (Open-Meteo) ================= */
+const WX_CANNED = {
+  calm:   { tempMax: 78, code: 0,  windMax: 6,  gustMax: 9,  precipProb: 5,  waveFt: 0.7, sunset: '19:55' },
+  breezy: { tempMax: 72, code: 2,  windMax: 14, gustMax: 19, precipProb: 15, waveFt: 2.1, sunset: '19:55' },
+  storm:  { tempMax: 64, code: 95, windMax: 28, gustMax: 41, precipProb: 85, waveFt: 5.2, sunset: '19:55' },
+};
+
+async function fetchWeatherRaw() {
+  const base = `latitude=${MARINA.lat}&longitude=${MARINA.lon}&timezone=auto&forecast_days=3`;
+  const fUrl = `https://api.open-meteo.com/v1/forecast?${base}&daily=weather_code,temperature_2m_max,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph`;
+  const mUrl = `https://marine-api.open-meteo.com/v1/marine?${base}&daily=wave_height_max&length_unit=imperial`;
+  const opts = { signal: AbortSignal.timeout(4000) };
+  const [f, m] = await Promise.allSettled([
+    fetch(fUrl, opts).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch(mUrl, opts).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  ]);
+  if (f.status !== 'fulfilled') throw new Error('forecast_failed');
+  return { forecast: f.value, marine: m.status === 'fulfilled' ? m.value : null };
+}
+
+async function getWeather() {
+  const qp = new URLSearchParams(location.search).get('wx');
+  if (qp && WX_CANNED[qp]) return { ...WX_CANNED[qp], day: 'today', date: todayStr(), stale: false };
+
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch (e) {}
+  let raw = null, stale = false;
+  if (cached && Date.now() - cached.at < WX_TTL_MS) {
+    raw = cached.data;
+  } else {
+    try {
+      raw = await fetchWeatherRaw();
+      try { localStorage.setItem(WX_KEY, JSON.stringify({ at: Date.now(), data: raw })); } catch (e) {}
+    } catch (e) {
+      if (cached) { raw = cached.data; stale = true; }   // stale beats nothing
+      else return null;
+    }
+  }
+  try {
+    const d = raw.forecast.daily;
+    const idx = new Date().getHours() >= 17 ? 1 : 0;    // evenings sell tomorrow
+    const wave = raw.marine && raw.marine.daily && raw.marine.daily.wave_height_max
+      ? raw.marine.daily.wave_height_max[idx] : null;
+    const sunsetIso = d.sunset[idx] || '';
+    return {
+      tempMax: Math.round(d.temperature_2m_max[idx]),
+      code: d.weather_code[idx],
+      windMax: Math.round(d.wind_speed_10m_max[idx]),
+      gustMax: Math.round(d.wind_gusts_10m_max[idx]),
+      precipProb: d.precipitation_probability_max[idx] ?? 0,
+      waveFt: wave == null ? null : Math.round(wave * 10) / 10,
+      sunset: sunsetIso.includes('T') ? sunsetIso.split('T')[1].slice(0, 5) : null,
+      day: idx === 0 ? 'today' : 'tomorrow',
+      date: dstr(idx),
+      stale,
+    };
+  } catch (e) { return null; }
+}
+
+function wxIconAndLabel(code) {
+  if (code <= 1) return { ic: IC.sun, label: 'Clear' };
+  if (code === 2) return { ic: IC.cloudsun, label: 'Partly cloudy' };
+  if (code === 3) return { ic: IC.cloud, label: 'Overcast' };
+  if (code === 45 || code === 48) return { ic: IC.fog, label: 'Fog' };
+  if (code >= 95) return { ic: IC.storm, label: 'Thunderstorms' };
+  if (code >= 80) return { ic: IC.rain, label: 'Showers' };
+  if (code >= 51) return { ic: IC.rain, label: 'Rain' };
+  return { ic: IC.cloud, label: 'Mixed' };
+}
+
+/* ordered upsell rules — first match wins */
+const UPSELL_RULES = [
+  { when: w => w.gustMax > 25 || (w.waveFt != null && w.waveFt > 4) || w.precipProb > 70 || w.code >= 95,
+    serviceId: 'cleaning',
+    head: 'Rough water {day}',
+    line: 'A blustery one on the sound — the perfect window to have {boat} detailed dockside instead.' },
+  { when: w => w.precipProb > 50,
+    serviceId: 'provisioning',
+    head: 'Showers likely {day}',
+    line: 'Let us restock the galley aboard {boat} so you’re ready the moment it clears.' },
+  { when: w => w.code <= 1 && w.windMax < 12,
+    serviceId: 'sunset',
+    head: 'Glass calm {day}',
+    line: 'Clear skies and light air — sunset at {sunset}. Shall we ready {boat} for an evening cruise?' },
+  { when: w => w.code <= 2 && w.windMax < 8,
+    serviceId: 'lesson',
+    head: 'Flat-calm conditions {day}',
+    line: 'Barely a ripple in the harbor — ideal for docking practice aboard {boat}.' },
+  { when: w => w.code <= 2 && w.windMax <= 18,
+    serviceId: 'fishing',
+    head: 'Light chop, {temp}° {day}',
+    line: 'Prime conditions on the rips — the albies won’t wait. Book a fishing outing?' },
+  { when: (w, weekend) => w.code <= 2 && weekend,
+    serviceId: 'charter',
+    head: 'A brilliant weekend ahead',
+    line: 'Fair skies over the sound — full-day charters still have morning departures.' },
+];
+
+function pickUpsell(wx, me) {
+  if (!wx) return null;
+  const dow = parseLocal(wx.date).getDay();
+  const weekend = dow === 0 || dow === 6;
+  const fill = s => s
+    .replace('{day}', wx.day)
+    .replace('{boat}', me.boatName)
+    .replace('{sunset}', wx.sunset ? fmtTime(wx.sunset) : 'golden hour')
+    .replace('{temp}', wx.tempMax);
+  for (const r of UPSELL_RULES) {
+    if (r.when(wx, weekend)) {
+      return { serviceId: r.serviceId, head: fill(r.head), line: fill(r.line), date: wx.date };
+    }
+  }
+  return null;
+}
+
+/* schedule-based upsell: find an open slot adjacent to a booked one in the next 3 days */
+async function scheduleUpsell(serviceId = 'sunset') {
+  const svc = svcById(serviceId);
+  const dur = svc.durations[0];
+  for (let off = 0; off < 3; off++) {
+    const date = dstr(off);
+    const slots = await store.getAvailability(date, serviceId, dur);
+    for (let i = 0; i < slots.length; i++) {
+      if (slots[i].state !== 'open') continue;
+      const nb = (slots[i - 1] && slots[i - 1].state === 'booked') ? slots[i - 1]
+               : (slots[i + 1] && slots[i + 1].state === 'booked') ? slots[i + 1] : null;
+      if (nb) {
+        return { serviceId, date, start: slots[i].start,
+          text: `${fmtRange(nb.start, nb.end)} is spoken for ${dayWord(date)}, but ${fmtRange(slots[i].start, slots[i].end)} is still open for a ${svc.name.toLowerCase()}.` };
+      }
+    }
+  }
+  // fallback: first open slot at all
+  for (let off = 0; off < 3; off++) {
+    const date = dstr(off);
+    const slots = await store.getAvailability(date, serviceId, dur);
+    const s = slots.find(x => x.state === 'open');
+    if (s) {
+      return { serviceId, date, start: s.start,
+        text: `${fmtRange(s.start, s.end)} ${dayWord(date)} is open — evenings book out fast this time of year.` };
+    }
+  }
+  return null;
+}
+
+/* ================= tabs / routing ================= */
+const ROLE_TABS = {
+  client: [
+    { id: 'home', label: 'Home', ic: IC.home },
+    { id: 'book', label: 'Book', ic: IC.book },
+    { id: 'appts', label: 'Trips', ic: IC.appts },
+    { id: 'settings', label: 'Settings', ic: IC.gear },
+  ],
+  management: [
+    { id: 'queue', label: 'Requests', ic: IC.inbox },
+    { id: 'sched', label: 'Schedule', ic: IC.appts },
+    { id: 'settings', label: 'Settings', ic: IC.gear },
+  ],
+};
+const ALL_VIEWS = ['home', 'book', 'appts', 'settings', 'queue', 'sched'];
+const VIEWS = {
+  home: renderHome, book: renderBook, appts: renderAppts,
+  settings: renderSettings, queue: renderQueue, sched: renderSched,
+};
+let currentTab = null;
+
+async function renderTabs() {
+  const role = getRole();
+  const tabs = ROLE_TABS[role];
+  const pending = role === 'management' ? (await store.listPending()).length : 0;
+  $('tabs').innerHTML = tabs.map(t => `
+    <button data-tab="${t.id}" class="${t.id === currentTab ? 'on' : ''}">
+      ${t.ic}${t.label}
+      ${t.id === 'queue' && pending ? `<span class="nbadge">${pending}</span>` : ''}
+    </button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      haptic();
+      if (b.dataset.tab === 'book' && BK.step === 'done') resetBK();
+      showView(b.dataset.tab);
+    };
+  });
+  $('hdr-where').textContent = role === 'management' ? 'Management' : MARINA.name;
+  $('hdr-where').classList.toggle('mgmt', role === 'management');
+}
+
+function showView(tab) {
+  currentTab = tab;
+  for (const v of ALL_VIEWS) $('view-' + v).classList.toggle('hidden', v !== tab);
+  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  VIEWS[tab]();
+  window.scrollTo(0, 0);
+}
+
+/* ================= view: home ================= */
+async function renderHome() {
+  const el = $('view-home');
+  const me = await getMe();
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  el.innerHTML = `
+    <div class="greet">
+      <h2>${greet}, ${esc(me.name.split(' ')[0])}</h2>
+      <div class="sub">${esc(me.boatName)} · Slip ${esc(me.slip)}</div>
+    </div>
+    <div class="card" id="wx-card"><div class="empty">Checking conditions on the sound…</div></div>
+    <h3 class="label">Today on the water</h3>
+    <div class="card" id="today-card"></div>
+    <div id="gap-card"></div>`;
+
+  // today's bookings (or next up)
+  const todays = (await store.listBookings({ clientId: me.id, from: todayStr(), to: todayStr() }))
+    .filter(b => ['pending', 'confirmed'].includes(displayStatus(b)));
+  const tc = $('today-card');
+  if (todays.length) {
+    tc.innerHTML = todays.map(b => bkRowHtml(b)).join('');
+  } else {
+    const next = (await store.listBookings({ clientId: me.id, from: dstr(1) }))
+      .filter(b => ['pending', 'confirmed'].includes(b.status))[0];
+    tc.innerHTML = next
+      ? `<div class="faint" style="margin-bottom:6px">Nothing today — next up:</div>
+         <div class="muted" style="margin-bottom:8px">${esc(fmtDate(next.date))}</div>${bkRowHtml(next)}`
+      : `<div class="empty">A clear day on the calendar.<br>The sound is yours — shall we change that?</div>`;
+  }
+
+  // weather + upsell (async — don't block the page)
+  const wx = await getWeather();
+  const wxCard = $('wx-card');
+  if (currentTab !== 'home') return;   // user navigated away while fetching
+  const upsell = pickUpsell(wx, me);
+  if (wx) {
+    const { ic, label } = wxIconAndLabel(wx.code);
+    wxCard.innerHTML = `
+      <div class="wx-top">
+        <div class="wx-icon">${ic}</div>
+        <div>
+          <span class="wx-temp">${wx.tempMax}°</span>
+          <div class="wx-cond">${label} · ${wx.day === 'tomorrow' ? 'tomorrow’s outlook' : 'today on Nantucket Sound'}${wx.stale ? ' · earlier reading' : ''}</div>
+        </div>
+      </div>
+      <div class="wx-rows">
+        <span>Wind <b>${wx.windMax} mph</b></span>
+        <span>Gusts <b>${wx.gustMax}</b></span>
+        ${wx.waveFt != null ? `<span>Waves <b>${wx.waveFt} ft</b></span>` : ''}
+        <span>Rain <b>${wx.precipProb}%</b></span>
+        ${wx.sunset ? `<span>Sunset <b>${fmtTime(wx.sunset)}</b></span>` : ''}
+      </div>
+      ${upsell ? `
+      <div class="upsell">
+        <div class="head">${esc(upsell.head)}</div>
+        <div class="line">${esc(upsell.line)}</div>
+        <button class="btn" id="upsell-cta">Book the ${esc(svcById(upsell.serviceId).name.toLowerCase())} →</button>
+      </div>` : ''}`;
+    if (upsell) $('upsell-cta').onclick = () => { haptic(); startBooking(upsell.serviceId, { date: upsell.date }); };
+  } else {
+    wxCard.innerHTML = `<div class="faint">Marine forecast unavailable right now.</div>`;
+  }
+
+  // schedule-gap card (secondary; primary when weather missing)
+  const gap = await scheduleUpsell(upsell && upsell.serviceId !== 'cleaning' && upsell.serviceId !== 'provisioning' ? upsell.serviceId : 'sunset');
+  if (gap && currentTab === 'home') {
+    $('gap-card').innerHTML = `
+      <h3 class="label">On the books</h3>
+      <div class="card">
+        <div class="upsell" style="border-top:none;padding-top:0;margin-top:0">
+          <div class="line" style="margin-top:0">${esc(gap.text)}</div>
+          <button class="btn ghost" id="gap-cta">Take the ${esc(fmtTime(gap.start))} slot</button>
+        </div>
+      </div>`;
+    $('gap-cta').onclick = () => { haptic(); startBooking(gap.serviceId, { date: gap.date, start: gap.start }); };
+  }
+}
+
+function bkRowHtml(b) {
+  const svc = svcById(b.serviceId);
+  const st = displayStatus(b);
+  return `
+    <div class="bkrow">
+      <div class="when">${fmtTime(b.start)}</div>
+      <div class="what">
+        <div class="svc">${esc(svc.name)}</div>
+        ${b.notes ? `<div class="note">${esc(b.notes)}</div>` : ''}
+      </div>
+      <span class="badge ${st}">${st}</span>
+    </div>`;
+}
+
+/* ================= view: book (5-step flow) ================= */
+let BK = null;
+function resetBK() { BK = { step: 'services', serviceId: null, durationMin: null, date: null, start: null, notes: '', created: null }; }
+resetBK();
+
+function startBooking(serviceId, prefill = {}) {
+  const svc = svcById(serviceId);
+  BK = { step: 'date', serviceId, durationMin: svc.durations[0],
+    date: prefill.date || null, start: prefill.start || null, notes: '', created: null };
+  if (BK.date && BK.start) BK.step = 'confirm';
+  else if (BK.date) BK.step = 'slots';
+  showView('book');
+}
+
+async function renderBook() {
+  const el = $('view-book');
+  if (!BK || BK.step === 'services') { resetBK(); return renderBookServices(el); }
+  if (BK.step === 'date') return renderBookDate(el);
+  if (BK.step === 'slots') return renderBookSlots(el);
+  if (BK.step === 'confirm') return renderBookConfirm(el);
+  if (BK.step === 'done') return renderBookDone(el);
+}
+
+function stepHead(el, title, sub, backTo) {
+  return `
+    <div class="stephead">
+      ${backTo ? `<button class="back" data-back="${backTo}">‹</button>` : ''}
+      <div>
+        <h2>${title}</h2>
+        ${sub ? `<div class="sub">${sub}</div>` : ''}
+      </div>
+    </div>`;
+}
+function wireBack(el) {
+  const b = el.querySelector('[data-back]');
+  if (b) b.onclick = () => { haptic(); BK.step = b.dataset.back; renderBook(); };
+}
+
+function renderBookServices(el) {
+  el.innerHTML = `
+    ${stepHead(el, 'Book a service', 'Concierge care for your boat')}
+    <div class="tiles">
+      ${SERVICES.map(s => `
+        <button class="tile" data-svc="${s.id}">
+          <div class="ticon">${IC[s.icon]}</div>
+          <div class="tname">${esc(s.name)}</div>
+          <div class="tblurb">${esc(s.blurb)}</div>
+          <div class="tdur">${s.durations.map(durLabel).join(' / ')}</div>
+        </button>`).join('')}
+    </div>`;
+  el.querySelectorAll('[data-svc]').forEach(t => {
+    t.onclick = () => { haptic(); startBooking(t.dataset.svc); };
+  });
+}
+
+function renderBookDate(el) {
+  const svc = svcById(BK.serviceId);
+  el.innerHTML = `
+    ${stepHead(el, esc(svc.name), 'Pick a day', 'services')}
+    <div class="datestrip">
+      ${Array.from({ length: 14 }, (_, i) => {
+        const date = dstr(i);
+        const d = parseLocal(date);
+        return `
+          <button class="dchip ${i === 0 ? 'today' : ''} ${BK.date === date ? 'on' : ''}" data-date="${date}">
+            <div class="dow">${DOWS[d.getDay()]}</div>
+            <div class="num">${d.getDate()}</div>
+            <div class="dot"></div>
+          </button>`;
+      }).join('')}
+    </div>
+    ${svc.durations.length > 1 ? `
+      <h3 class="label">Duration</h3>
+      <div class="seg" id="dur-seg">
+        ${svc.durations.map(d => `<button data-dur="${d}" class="${BK.durationMin === d ? 'on' : ''}">${durLabel(d)}</button>`).join('')}
+      </div>` : ''}
+    <div class="faint" style="margin:16px 4px 0">${esc(svc.blurb)} · ${svc.leadHours}h notice preferred</div>`;
+  wireBack(el);
+  el.querySelectorAll('[data-date]').forEach(c => {
+    c.onclick = () => { haptic(); BK.date = c.dataset.date; BK.step = 'slots'; renderBook(); };
+  });
+  const seg = el.querySelector('#dur-seg');
+  if (seg) seg.querySelectorAll('[data-dur]').forEach(b => {
+    b.onclick = () => {
+      haptic();
+      BK.durationMin = Number(b.dataset.dur);
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    };
+  });
+}
+
+async function renderBookSlots(el) {
+  const svc = svcById(BK.serviceId);
+  el.innerHTML = `
+    ${stepHead(el, esc(svc.name), `${esc(fmtDate(BK.date))} · ${durLabel(BK.durationMin)}`, 'date')}
+    <div class="slotlist" id="slots"><div class="empty">Checking the calendar…</div></div>`;
+  wireBack(el);
+  const slots = await store.getAvailability(BK.date, BK.serviceId, BK.durationMin);
+  if (BK.step !== 'slots') return;
+  const anyOpen = slots.some(s => s.state === 'open');
+  $('slots').innerHTML = slots.length === 0 || !anyOpen
+    ? `<div class="empty">No open ${durLabel(BK.durationMin)} slots this day.<br>Try another day — or a shorter visit.</div>` +
+      slots.map(s => slotHtml(s)).join('')
+    : slots.map(s => slotHtml(s)).join('');
+  $('slots').querySelectorAll('.slot.open').forEach(b => {
+    b.onclick = () => { haptic(); BK.start = b.dataset.start; BK.step = 'confirm'; renderBook(); };
+  });
+}
+function slotHtml(s) {
+  const cls = s.state === 'open' ? 'open' : s.state === 'booked' ? 'booked' : 'off';
+  const label = s.state === 'open' ? 'Open' : s.state === 'booked' ? 'Booked'
+    : s.state === 'past' ? 'Passed' : 'Short notice';
+  return `
+    <button class="slot ${cls}" data-start="${s.start}" ${s.state !== 'open' ? 'disabled' : ''}>
+      <span class="t">${fmtRange(s.start, s.end)}</span>
+      <span class="s">${label}</span>
+    </button>`;
+}
+
+async function renderBookConfirm(el) {
+  const svc = svcById(BK.serviceId);
+  const me = await getMe();
+  const end = fromMin(toMin(BK.start) + BK.durationMin);
+  el.innerHTML = `
+    ${stepHead(el, 'Confirm request', esc(svc.name), 'slots')}
+    <div class="card">
+      <div class="sumrow"><span class="k">Service</span><span class="v">${esc(svc.name)}</span></div>
+      <div class="sumrow"><span class="k">Boat</span><span class="v">${esc(me.boatName)}</span></div>
+      <div class="sumrow"><span class="k">Date</span><span class="v">${esc(fmtDate(BK.date))}</span></div>
+      <div class="sumrow"><span class="k">Time</span><span class="v">${fmtRange(BK.start, end)}</span></div>
+      <textarea class="notes" id="bk-notes" placeholder="Anything the crew should know? (guests, preferences, requests)">${esc(BK.notes)}</textarea>
+    </div>
+    <button class="btn" id="bk-submit">Request booking</button>
+    <div class="faint" style="text-align:center;margin-top:10px">Your captain confirms every request personally.</div>`;
+  wireBack(el);
+  $('bk-submit').onclick = async () => {
+    haptic();
+    BK.notes = $('bk-notes').value.trim();
+    try {
+      const me2 = await getMe();
+      BK.created = await store.createBooking({
+        clientId: me2.id, serviceId: BK.serviceId, date: BK.date, start: BK.start,
+        durationMin: BK.durationMin, notes: BK.notes, upsellOf: BK.upsellOf || null,
+      });
+      BK.step = 'done';
+      renderBook();
+      renderTabs();   // management badge may change
+    } catch (e) {
+      if (e.message === 'slot_taken') {
+        toast('That slot was just taken — pick another.');
+        BK.start = null; BK.step = 'slots'; renderBook();
+      } else if (e.message === 'slot_past') {
+        toast('That time has passed — pick another.');
+        BK.start = null; BK.step = 'slots'; renderBook();
+      } else {
+        toast('Something went wrong — try again.');
+      }
+    }
+  };
+}
+
+async function renderBookDone(el) {
+  const b = BK.created;
+  const svc = svcById(b.serviceId);
+  const me = await getMe();
+  const xs = CROSS_SELL[b.serviceId];
+  const xsSvc = xs ? svcById(xs.sell) : null;
+  el.innerHTML = `
+    <div class="card" style="text-align:center;padding:26px 18px 22px">
+      <div class="done-ic">${IC.check}</div>
+      <h2 style="font-family:var(--headline);font-weight:400;font-size:22px">Request sent</h2>
+      <div class="muted" style="margin-top:8px">${esc(svc.name)} · ${esc(fmtDate(b.date))} · ${fmtRange(b.start, b.end)}</div>
+      <div style="margin-top:12px"><span class="badge pending">pending</span></div>
+      <div class="faint" style="margin-top:12px">Pending confirmation from your captain — we’ll be in touch shortly.</div>
+    </div>
+    ${xs ? `
+    <div class="card">
+      <h3 class="label">While we’re at it</h3>
+      <div class="line muted" style="line-height:1.45;margin-bottom:12px">${esc(xs.line.replace('{boat}', me.boatName))}</div>
+      <button class="btn ghost" id="xs-cta">Add ${esc(xsSvc.name.toLowerCase())}</button>
+    </div>` : ''}
+    <button class="btn ghost" id="see-appts" style="margin-top:2px">View my trips</button>`;
+  if (xs) {
+    $('xs-cta').onclick = () => {
+      haptic();
+      const pre = xs.prefill ? xs.prefill(b) : {};
+      const upOf = b.id;
+      startBooking(xs.sell, pre);
+      BK.upsellOf = upOf;
+    };
+  }
+  $('see-appts').onclick = () => { haptic(); resetBK(); showView('appts'); };
+}
+
+/* ================= view: appointments ================= */
+async function renderAppts() {
+  const el = $('view-appts');
+  const me = await getMe();
+  const all = await store.listBookings({ clientId: me.id });
+  const today = todayStr();
+  const upcoming = [], past = [];
+  for (const b of all) {
+    const st = displayStatus(b);
+    if ((st === 'pending' || st === 'confirmed') && b.date >= today) upcoming.push(b);
+    else past.push(b);
+  }
+  past.reverse();   // newest first
+  el.innerHTML = `
+    <h3 class="label">Upcoming</h3>
+    ${upcoming.length ? upcoming.map(b => apptCardHtml(b, true)).join('')
+      : `<div class="card"><div class="empty">Nothing on the books.<br>The sound is calling.</div></div>`}
+    ${past.length ? `
+      <details class="past">
+        <summary><span class="chev">${IC.chev}</span> Past · ${past.length}</summary>
+        ${past.map(b => apptCardHtml(b, false)).join('')}
+      </details>` : ''}`;
+  el.querySelectorAll('[data-cancel]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!window.confirm('Cancel this request?')) return;
+      haptic();
+      await store.updateBookingStatus(btn.dataset.cancel, 'cancelled');
+      renderAppts();
+      renderTabs();
+    };
+  });
+}
+
+function apptCardHtml(b, withActions) {
+  const svc = svcById(b.serviceId);
+  const st = displayStatus(b);
+  const d = parseLocal(b.date);
+  const cancellable = withActions && (st === 'pending' || st === 'confirmed');
+  return `
+    <div class="card">
+      <div class="appt">
+        <div class="datechip">
+          <div class="mon">${MONTHS[d.getMonth()]}</div>
+          <div class="day">${d.getDate()}</div>
+        </div>
+        <div class="body">
+          <div class="top">
+            <span class="svc">${esc(svc.name)}</span>
+            <span class="badge ${st}">${st}</span>
+          </div>
+          <div class="time">${DOWS[d.getDay()]} · ${fmtRange(b.start, b.end)}</div>
+          ${b.notes ? `<div class="note">${esc(b.notes)}</div>` : ''}
+          ${cancellable ? `<div class="actions"><button class="btn danger small" data-cancel="${b.id}">Cancel</button></div>` : ''}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ================= view: settings ================= */
+async function renderSettings() {
+  const el = $('view-settings');
+  const role = getRole();
+  const me = await getMe();
+  const clients = await store.listClients();
+  el.innerHTML = `
+    ${role === 'client' ? `
+    <h3 class="label">Your boat</h3>
+    <div class="card">
+      <div class="setrow"><div class="k">Owner</div><div class="v">${esc(me.name)}</div></div>
+      <div class="setrow"><div class="k">Boat</div><div class="v">${esc(me.boatName)}<br><span class="faint">${esc(me.boatType)}</span></div></div>
+      <div class="setrow"><div class="k">Slip</div><div class="v">${esc(me.slip)} · ${esc(MARINA.name)}</div></div>
+    </div>` : ''}
+    <h3 class="label">Viewing as</h3>
+    <div class="card">
+      <div class="seg" id="role-seg">
+        <button data-role="client" class="${role === 'client' ? 'on' : ''}">Client</button>
+        <button data-role="management" class="${role === 'management' ? 'on' : ''}">Management</button>
+      </div>
+      ${role === 'client' ? `
+      <div class="setrow" style="margin-top:10px">
+        <div class="k">Demo client<div class="d">Switch which client you’re browsing as</div></div>
+        <select class="picker" id="client-pick">
+          ${clients.map(c => `<option value="${c.id}" ${c.id === me.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+        </select>
+      </div>` : ''}
+    </div>
+    <h3 class="label">Marina</h3>
+    <div class="card">
+      <div class="setrow"><div class="k">Home port</div><div class="v">${esc(MARINA.name)}</div></div>
+      <div class="setrow"><div class="k">Position</div><div class="v">${MARINA.lat.toFixed(4)}, ${MARINA.lon.toFixed(4)}</div></div>
+      <div class="setrow"><div class="k">Forecast</div><div class="v">Open-Meteo</div></div>
+    </div>
+    <h3 class="label">Preferences</h3>
+    <div class="card">
+      <div class="setrow">
+        <div class="k">Notifications<div class="d">Booking confirmations · coming soon</div></div>
+        <div class="toggle"></div>
+      </div>
+    </div>
+    <h3 class="label">Demo</h3>
+    <div class="card">
+      <button class="btn danger" id="reset-demo">Reset demo data</button>
+      <div class="faint" style="text-align:center;margin-top:10px">Captain ${APP_VER} · demo build · no real bookings are made</div>
+    </div>`;
+  el.querySelectorAll('#role-seg [data-role]').forEach(b => {
+    b.onclick = async () => {
+      haptic();
+      setRole(b.dataset.role);
+      await renderTabs();
+      showView(ROLE_TABS[b.dataset.role][0].id);
+    };
+  });
+  const pick = el.querySelector('#client-pick');
+  if (pick) pick.onchange = () => { setMeId(pick.value); renderSettings(); };
+  $('reset-demo').onclick = async () => {
+    if (!window.confirm('Reset all demo bookings to the original seed?')) return;
+    await store.resetDemo();
+    toast('Demo data reset.');
+    await renderTabs();
+    renderSettings();
+  };
+}
+
+/* ================= view: management queue ================= */
+async function renderQueue() {
+  const el = $('view-queue');
+  const pend = await store.listPending();
+  const clients = await store.listClients();
+  const cname = id => (clients.find(c => c.id === id) || { name: '?' });
+  el.innerHTML = `
+    <h3 class="label">Pending requests</h3>
+    ${pend.length ? pend.map(b => {
+      const c = cname(b.clientId);
+      const svc = svcById(b.serviceId);
+      return `
+      <div class="card qcard">
+        <div class="who">
+          <span class="name">${esc(c.name)}</span>
+          <span class="boat">${esc(c.boatName)} · ${esc(c.slip || '')}</span>
+        </div>
+        <div class="req"><b>${esc(svc.name)}</b> · ${esc(fmtDate(b.date))} · ${fmtRange(b.start, b.end)}</div>
+        ${b.notes ? `<div class="note">“${esc(b.notes)}”</div>` : ''}
+        <div class="ago">Requested ${ago(b.createdAt)}${b.upsellOf ? ' · via upsell' : ''}</div>
+        <div class="btnrow">
+          <button class="btn small" data-confirm="${b.id}">Confirm</button>
+          <button class="btn ghost small" data-decline="${b.id}">Decline</button>
+        </div>
+      </div>`;
+    }).join('')
+    : `<div class="card"><div class="empty">No pending requests.<br>All clear, Captain.</div></div>`}`;
+  el.querySelectorAll('[data-confirm]').forEach(b => b.onclick = async () => {
+    haptic();
+    await store.updateBookingStatus(b.dataset.confirm, 'confirmed');
+    toast('Confirmed.');
+    renderQueue(); renderTabs();
+  });
+  el.querySelectorAll('[data-decline]').forEach(b => b.onclick = async () => {
+    if (!window.confirm('Decline this request?')) return;
+    await store.updateBookingStatus(b.dataset.decline, 'declined');
+    toast('Declined.');
+    renderQueue(); renderTabs();
+  });
+}
+
+/* ================= view: management schedule ================= */
+let schedDate = null;
+async function renderSched() {
+  const el = $('view-sched');
+  if (!schedDate || schedDate < todayStr()) schedDate = todayStr();
+  const clients = await store.listClients();
+  const cById = id => clients.find(c => c.id === id) || { name: '?', boatName: '' };
+
+  // day chips with booking-count dots
+  const chips = [];
+  for (let i = 0; i < 7; i++) {
+    const date = dstr(i);
+    const n = (await store.listBookings({ from: date, to: date }))
+      .filter(b => ['pending', 'confirmed'].includes(b.status)).length;
+    chips.push({ date, n });
+  }
+  const dayBk = (await store.listBookings({ from: schedDate, to: schedDate }))
+    .filter(b => ['pending', 'confirmed'].includes(b.status));
+
+  const startM = toMin(DAY_START), endM = toMin(DAY_END);
+  const PX_H = 44;
+  const height = ((endM - startM) / 60) * PX_H;
+  const hours = [];
+  for (let m = startM; m <= endM; m += 60) {
+    hours.push(`<div class="hour" style="top:${((m - startM) / 60) * PX_H}px"><span>${fmtTime(fromMin(m))}</span></div>`);
+  }
+  // side-by-side nudge for overlapping blocks (pending vs pending can collide)
+  const placed = [];
+  const blocks = dayBk.map(b => {
+    const top = ((toMin(b.start) - startM) / 60) * PX_H;
+    const h = (b.durationMin / 60) * PX_H;
+    const overlap = placed.filter(p => top < p.top + p.h && p.top < top + h).length;
+    placed.push({ top, h });
+    const c = cById(b.clientId);
+    const color = CLIENT_COLORS[b.clientId] || 'var(--sea)';
+    return `
+      <div class="blk ${b.status}" style="top:${top + 1}px;height:${Math.max(h - 3, 24)}px;border-left-color:${color};${overlap ? `left:${8 + overlap * 46}%;` : ''}">
+        <div class="c">${esc(c.name)} · ${esc(c.boatName)}</div>
+        <div class="s">${esc(svcById(b.serviceId).name)} · ${fmtRange(b.start, b.end)}</div>
+      </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <h3 class="label">Harbor schedule</h3>
+    <div class="datestrip">
+      ${chips.map(({ date, n }, i) => {
+        const d = parseLocal(date);
+        return `
+        <button class="dchip ${i === 0 ? 'today' : ''} ${schedDate === date ? 'on' : ''} ${n ? 'hasdot' : ''}" data-sdate="${date}">
+          <div class="dow">${DOWS[d.getDay()]}</div>
+          <div class="num">${d.getDate()}</div>
+          <div class="dot"></div>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="card">
+      <div class="muted" style="margin-bottom:14px">${esc(fmtDate(schedDate))} · ${dayBk.length} booking${dayBk.length === 1 ? '' : 's'}</div>
+      <div class="tl-wrap">
+        <div class="tl" style="height:${height}px">
+          ${hours.join('')}
+          ${blocks || ''}
+        </div>
+      </div>
+      ${!dayBk.length ? `<div class="empty">Nothing scheduled this day.</div>` : ''}
+    </div>`;
+  el.querySelectorAll('[data-sdate]').forEach(c => {
+    c.onclick = () => { haptic(); schedDate = c.dataset.sdate; renderSched(); };
+  });
+}
+
+/* ================= pull-to-refresh ================= */
+(function ptr() {
+  let y0 = null, pulling = false;
+  const el = $('ptr');
+  window.addEventListener('touchstart', e => {
+    if (window.scrollY <= 0) { y0 = e.touches[0].clientY; pulling = false; }
+    else y0 = null;
+  }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    if (y0 == null) return;
+    const dy = e.touches[0].clientY - y0;
+    if (dy > 64 && !pulling) { pulling = true; el.classList.add('show'); }
+  }, { passive: true });
+  window.addEventListener('touchend', async () => {
+    if (pulling) {
+      el.classList.add('spin');
+      try { localStorage.removeItem(WX_KEY); } catch (e) {}
+      if (currentTab) await VIEWS[currentTab]();
+      await renderTabs();
+      setTimeout(() => { el.classList.remove('show', 'spin'); }, 350);
+    }
+    y0 = null; pulling = false;
+  }, { passive: true });
+})();
+
+/* ================= boot ================= */
+async function boot() {
+  await store.init();
+  await renderTabs();
+  showView(ROLE_TABS[getRole()][0].id);
+}
+boot();
+
+/* keep "today" honest across midnight / backgrounding */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && currentTab) { VIEWS[currentTab](); renderTabs(); }
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

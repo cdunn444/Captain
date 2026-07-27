@@ -153,18 +153,16 @@ h3.label::after {
 .wx-rows { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
 .wx-rows span { font-size: 12.5px; color: var(--ink-2); }
 .wx-rows b { color: var(--ink); font-weight: 600; }
-.upsell {
-  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
-}
-.upsell .head { font-family: var(--headline); font-size: 18px; letter-spacing: .01em; }
-.upsell .line { color: var(--ink-2); font-size: 13.5px; margin: 6px 0 12px; line-height: 1.45; }
-.bkrow {
-  display: flex; align-items: center; gap: 12px; padding: 11px 2px;
-}
+.tide { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tide .trow { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; font-size: 13px; }
+.tide .trow span { color: var(--ink-2); }
+.tide .trow b { color: var(--ink); font-weight: 600; }
+.tide .trow .flow { color: var(--sea); }
+.nudge { margin-top: 12px; font-size: 13.5px; color: var(--ink); line-height: 1.45; }
+.link { display: inline-block; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--sea); text-decoration: none; }
+.bkrow { display: flex; align-items: center; gap: 12px; padding: 11px 2px; }
 .bkrow + .bkrow { border-top: 1px solid var(--line); }
-.bkrow .when {
-  flex: none; width: 74px; font-size: 12.5px; color: var(--brass); font-weight: 600;
-}
+.bkrow .when { flex: none; width: 74px; font-size: 12.5px; color: var(--brass); font-weight: 600; }
 .bkrow .what { flex: 1; min-width: 0; }
 .bkrow .what .svc { font-size: 14.5px; font-weight: 600; }
 .bkrow .what .note { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -182,6 +180,9 @@ h3.label::after {
 .tile .tname { font-size: 14.5px; font-weight: 600; letter-spacing: .01em; }
 .tile .tblurb { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; line-height: 1.35; }
 .tile .tdur { font-size: 11px; color: var(--brass); margin-top: 8px; letter-spacing: .04em; }
+.tile.wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 18px 16px; }
+.tile.wide .ticon { margin-bottom: 0; }
+.tile.wide .tsub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 
 /* ---------- book: steps ---------- */
 .stephead { display: flex; align-items: center; gap: 10px; margin: 10px 0 14px; }
@@ -192,9 +193,7 @@ h3.label::after {
 }
 .stephead h2 { font-family: var(--headline); font-weight: 400; font-size: 20px; }
 .stephead .sub { font-size: 12px; color: var(--ink-3); }
-.datestrip {
-  display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none;
-}
+.datestrip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
 .datestrip::-webkit-scrollbar { display: none; }
 .dchip {
   flex: none; width: 52px; padding: 9px 0 10px; border-radius: 13px; text-align: center;
@@ -222,6 +221,15 @@ h3.label::after {
 .slot.booked .s { color: var(--ink-3); }
 .slot.off { opacity: .3; cursor: default; }
 .slot.off .s { color: var(--ink-3); }
+.halftiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.halftile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 14px; text-align: center; cursor: pointer; color: var(--ink); font-family: var(--body);
+}
+.halftile:active, .halftile.on { border-color: var(--brass); background: var(--brass-soft); }
+.halftile .ht { font-family: var(--headline); font-size: 20px; }
+.halftile .hs { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.timechips, .staffchips { display: flex; flex-wrap: wrap; gap: 8px; }
 textarea.notes {
   width: 100%; min-height: 74px; background: var(--surface-2); color: var(--ink);
   border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-family: var(--body);
@@ -232,6 +240,9 @@ textarea.notes:focus { outline: none; border-color: var(--brass); }
 .sumrow + .sumrow { border-top: 1px solid var(--line); }
 .sumrow .k { color: var(--ink-2); }
 .sumrow .v { font-weight: 600; text-align: right; }
+.addon { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.addon .k { font-size: 14px; font-weight: 600; }
+.addon .k .d { font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-top: 2px; }
 .done-ic {
   width: 58px; height: 58px; margin: 18px auto 12px; border-radius: 50%;
   background: var(--brass-soft); color: var(--brass);
@@ -262,24 +273,38 @@ details.past summary .chev { transition: transform .15s; color: var(--ink-3); }
 details.past[open] summary .chev { transform: rotate(90deg); }
 .past .card { opacity: .74; }
 
-/* ---------- settings ---------- */
+/* ---------- settings / team ---------- */
 .setrow { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; }
 .setrow + .setrow { border-top: 1px solid var(--line); }
 .setrow .k { font-size: 14px; }
 .setrow .k .d { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
 .setrow .v { color: var(--ink-2); font-size: 13px; text-align: right; }
-select.picker {
+select.picker, input.field {
   background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
-  border-radius: 10px; padding: 8px 10px; font-family: var(--body); font-size: 13px;
+  border-radius: 10px; padding: 9px 11px; font-family: var(--body); font-size: 14px; width: 100%;
 }
+input.field { margin-top: 8px; }
+input.field:focus, select.picker:focus { outline: none; border-color: var(--brass); }
 .toggle {
   width: 44px; height: 26px; border-radius: 13px; background: var(--surface-2);
-  border: 1px solid var(--line); position: relative; opacity: .5;
+  border: 1px solid var(--line); position: relative; flex: none; cursor: pointer;
 }
 .toggle::after {
   content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
-  border-radius: 50%; background: var(--ink-3);
+  border-radius: 50%; background: var(--ink-3); transition: transform .15s, background .15s;
 }
+.toggle.on { background: var(--brass-soft); border-color: var(--brass); }
+.toggle.on::after { background: var(--brass); transform: translateX(18px); }
+.toggle.disabled { opacity: .5; cursor: default; }
+.tmember { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 0; }
+.tmember + .tmember { border-top: 1px solid var(--line); }
+.tmember .nm { font-size: 14.5px; font-weight: 600; }
+.tmember .tt { font-size: 12px; color: var(--brass); }
+.tmember .ds { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+.tmember .off { font-size: 11.5px; color: var(--warn); margin-top: 5px; }
+.tmember .x { background: none; border: none; color: var(--ink-3); font-size: 18px; cursor: pointer; padding: 0 4px; }
+.offchip { font-size: 11px; color: var(--warn); background: rgba(224,168,60,.12); border-radius: 999px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 6px; margin: 4px 4px 0 0; }
+.offchip button { background: none; border: none; color: var(--warn); cursor: pointer; font-size: 13px; padding: 0; }
 
 /* ---------- management: queue ---------- */
 .qcard .who { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -291,28 +316,31 @@ select.picker {
 .qcard .ago { font-size: 11px; color: var(--ink-3); margin-top: 7px; }
 .qcard .btnrow { margin-top: 12px; }
 
-/* ---------- management: schedule timeline ---------- */
+/* ---------- management: schedule ---------- */
+.itemstrip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.itemchip {
+  background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--sea);
+  border-radius: 10px; padding: 8px 11px; font-size: 12px; cursor: pointer; color: var(--ink);
+  font-family: var(--body); text-align: left;
+}
+.itemchip.pending { border-style: dashed; }
+.itemchip .ic-c { font-weight: 600; }
+.itemchip .ic-s { color: var(--ink-2); font-size: 11px; }
+.crewoff { font-size: 12px; color: var(--warn); margin-bottom: 10px; }
 .tl-wrap { position: relative; margin-top: 4px; }
-.tl {
-  position: relative; margin-left: 46px; border-left: 1px solid var(--line);
-}
-.tl .hour {
-  position: absolute; left: -46px; right: 0; border-top: 1px solid var(--line);
-}
-.tl .hour span {
-  position: absolute; top: -7px; left: 0; font-size: 10px; color: var(--ink-3); width: 40px;
-}
+.tl { position: relative; margin-left: 46px; border-left: 1px solid var(--line); }
+.tl .hour { position: absolute; left: -46px; right: 0; border-top: 1px solid var(--line); }
+.tl .hour span { position: absolute; top: -7px; left: 0; font-size: 10px; color: var(--ink-3); width: 40px; }
 .tl .blk {
   position: absolute; left: 8px; right: 4px; border-radius: 10px; padding: 6px 10px;
   background: var(--surface-2); border: 1px solid var(--line); border-left-width: 3px;
-  overflow: hidden; font-size: 12px;
+  overflow: hidden; font-size: 12px; cursor: pointer;
 }
 .tl .blk .c { font-weight: 600; font-size: 12.5px; }
 .tl .blk .s { color: var(--ink-2); font-size: 11.5px; }
 .tl .blk.pending { border-style: dashed; background: rgba(224,168,60,.08); }
 .tl .blk.pending .s::after { content: " · pending"; color: var(--warn); }
-.tl .blk.awaitc .s::after { content: " · awaiting client"; color: var(--brass-bright); }
-.tl .blk { cursor: pointer; }
+.unas { color: var(--warn); }
 
 /* ---------- tab bar ---------- */
 nav.tabs {
@@ -332,7 +360,7 @@ nav.tabs button {
 nav.tabs button svg { width: 21px; height: 21px; display: block; margin: 0 auto 3px; }
 nav.tabs button.on { color: var(--brass); background: var(--brass-soft); }
 nav.tabs .nbadge {
-  position: absolute; top: 3px; right: calc(50% - 19px);
+  position: absolute; top: 3px; right: calc(50% - 20px);
   min-width: 15px; height: 15px; border-radius: 8px; background: var(--bad); color: #fff;
   font-size: 9.5px; line-height: 15px; padding: 0 4px;
 }
@@ -343,14 +371,11 @@ nav.tabs .nbadge {
 #sheet {
   position: relative; width: 100%; max-width: 520px; margin: 0 auto;
   background: var(--surface-2); border: 1px solid var(--line); border-bottom: none;
-  border-radius: 20px 20px 0 0; max-height: 78vh; overflow-y: auto;
+  border-radius: 20px 20px 0 0; max-height: 82vh; overflow-y: auto;
   padding: 10px 18px calc(env(safe-area-inset-bottom, 0px) + 22px);
 }
 #sheet .grab { width: 38px; height: 4px; border-radius: 2px; background: var(--ink-3); opacity: .5; margin: 4px auto 14px; }
 #sheet h2 { font-family: var(--headline); font-weight: 400; font-size: 20px; }
-
-/* ---------- staff chips ---------- */
-.staffchips { display: flex; flex-wrap: wrap; gap: 8px; }
 .schip {
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600;
@@ -358,8 +383,7 @@ nav.tabs .nbadge {
 }
 .schip.on { border-color: var(--brass); background: var(--brass-soft); color: var(--brass-bright); }
 .schip.ghosty { color: var(--ink-3); }
-
-/* ---------- misc v1.1 ---------- */
+.schip.disabled { opacity: .4; cursor: default; }
 .crew { font-size: 12.5px; color: var(--brass-bright); margin-top: 5px; }
 .snote { font-size: 12px; color: var(--ink-2); font-style: italic; margin-top: 5px; }
 .callinks { display: flex; gap: 8px; margin-top: 10px; }
@@ -367,7 +391,6 @@ nav.tabs .nbadge {
   flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--sea);
   border: 1px solid var(--line); border-radius: 10px; padding: 9px 8px; text-decoration: none;
 }
-.unas { color: var(--warn); }
 
 /* ---------- toast ---------- */
 #toast {
@@ -423,9 +446,13 @@ nav.tabs .nbadge {
 
 /* ================= config ================= */
 const MARINA = { name: 'Nantucket Harbor', lat: 41.2865, lon: -70.0955 };
+const TIDE_STATION = '8449130';                 // NOAA CO-OPS: Nantucket Island, MA
+const NOAA_ZONE = 'anz338';                     // NWS: Nantucket Sound coastal waters
+const NOAA_FORECAST_URL = `https://forecast.weather.gov/shmrn.php?mz=${NOAA_ZONE}`;
 const DAY_START = '07:00', DAY_END = '21:00', SLOT_MIN = 60;
 const WX_TTL_MS = 30 * 60 * 1000;
-const APP_VER = '1.0.0';
+const TIDE_TTL_MS = 6 * 3600e3;
+const APP_VER = '2.0.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -455,13 +482,19 @@ function fmtTime(t) {
   return m ? `${h}:${pad2(m)} ${ap}` : `${h} ${ap}`;
 }
 const fmtRange = (s, e) => `${fmtTime(s)} – ${fmtTime(e)}`;
+function fmtClock(d) {
+  let h = d.getHours(), m = d.getMinutes();
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return `${h}:${pad2(m)} ${ap}`;
+}
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOWS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DOW_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function fmtDate(dateStr) {
   const d = parseLocal(dateStr);
   return `${DOWS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
 }
-const DOW_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayWord(dateStr) {
   if (dateStr === todayStr()) return 'today';
   if (dateStr === dstr(1)) return 'tomorrow';
@@ -488,13 +521,11 @@ function toast(msg) {
 /* ================= icons ================= */
 const IC = {
   helm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.6"/><path d="M12 5.8V2.4M12 18.2v3.4M5.8 12H2.4M18.2 12h3.4M7.6 7.6 5.2 5.2M16.4 16.4l2.4 2.4M16.4 7.6l2.4-2.4M7.6 16.4l-2.4 2.4"/></svg>',
-  sunset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M17 16a5 5 0 0 0-10 0"/><path d="M12 4v3M4.9 8.9l2.1 2.1M19.1 8.9 17 11M2 16h2M20 16h2M3 20h18"/></svg>',
   fish: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c2-3.5 5.2-5.5 9-5.5 2.5 0 4.5 1 6 2.5-1.5 4-4.5 6.5-8.5 6.5-2.7 0-4.9-1.2-6.5-3.5Z"/><path d="M6.5 12 2 8.5c.5 2 .5 5 0 7L6.5 12ZM16.5 10.5h.01"/></svg>',
   lesson: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 8.5l10 4.5 10-4.5L12 4Z"/><path d="M6 10.7V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.3"/></svg>',
   cleaning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4-1.5 6.5-5 7 3.5.5 5.5 3 5 7 .5-4 2.5-6.5 6-7-3.5-.5-5.5-3-6-7Z"/><path d="M5 4.5c.2 1.6-.6 2.6-2 2.8 1.4.2 2.2 1.2 2 2.8.2-1.6 1-2.6 2.4-2.8-1.4-.2-2.2-1.2-2.4-2.8ZM18.5 15c.2 1.9-.7 3-2.5 3.2 1.8.2 2.7 1.3 2.5 3.2.2-1.9 1.1-3 2.9-3.2-1.8-.2-2.7-1.3-2.9-3.2Z"/></svg>',
   provisioning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>',
-  maintenance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.4 4.8L3 17.4a1.9 1.9 0 1 0 2.7 2.7l6-6.1a4 4 0 0 0 4.8-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>',
-  tender: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M12 3v5.4M12 15.6V21M3 12h5.4M15.6 12H21"/></svg>',
+  anchor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M6.5 11h11M12 21c-3.6 0-6.5-2.9-6.5-6.5M12 21c3.6 0 6.5-2.9 6.5-6.5M4.2 12.6 5.5 14.4M19.8 12.6 18.5 14.4"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7 9 7"/><path d="M5 9v10.5h14V9"/></svg>',
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9.2"/></svg>',
   appts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 2.8V6M16 2.8V6"/></svg>',
@@ -506,51 +537,61 @@ const IC = {
   cloudsun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 5.5V4M6.6 7.6 5.5 6.5M16.4 7.6l1.1-1.1M8 11a3.8 3.8 0 0 1 7.4-1"/><path d="M7 19.5h9.5a3 3 0 0 0 .4-6 4.6 4.6 0 0 0-8.8-1.2A3.6 3.6 0 0 0 7 19.5Z"/></svg>',
   cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.5 19h10.7a3.8 3.8 0 0 0 .5-7.6 5.6 5.6 0 0 0-10.8-1.4A4.3 4.3 0 0 0 6.5 19Z"/></svg>',
   fog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h16M2.5 13h19M4 17h16"/></svg>',
-  rain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14h10.7a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.9 5, 4.3 4.3 0 0 0 6.5 14Z"/><path d="M8 17l-1 3M12.5 17l-1 3M17 17l-1 3"/></svg>',
-  storm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13h10.7a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.9 4, 4.3 4.3 0 0 0 6.5 13Z"/><path d="m12.5 13-2.5 4h3l-2.5 4"/></svg>',
-  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2.4 5 0"/><path d="M2 18c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2.4 5 0"/></svg>',
+  rain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14h10.7a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.9 5 4.3 4.3 0 0 0 6.5 14Z"/><path d="M8 17l-1 3M12.5 17l-1 3M17 17l-1 3"/></svg>',
+  storm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13h10.7a3.8 3.8 0 0 0 .5-7.6A5.6 5.6 0 0 0 6.9 4 4.3 4.3 0 0 0 6.5 13Z"/><path d="m12.5 13-2.5 4h3l-2.5 4"/></svg>',
 };
 
 /* ================= services catalog ================= */
+/* flow: how the booking is made.
+   timed      — day → start time → duration → comments   (uses the hour grid + collision check)
+   halfday    — day → AM/PM → comments
+   dayrequest — day only; the captain sets the time later (fishing, by the tide)
+   deadline   — day → open/close → optional "needed by" → comments  (open/close the boat) */
 const SERVICES = [
-  { id: 'charter', name: 'Private Charter', blurb: 'Captain & crew, your itinerary', icon: 'helm',
-    durations: [240, 480], leadHours: 24 },
-  { id: 'sunset', name: 'Sunset Cruise', blurb: 'Golden hour on the sound', icon: 'sunset',
-    durations: [120], leadHours: 2, eveningOnly: true },
-  { id: 'fishing', name: 'Fishing Outing', blurb: 'Stripers, blues & albies', icon: 'fish',
-    durations: [240, 360], leadHours: 12 },
+  { id: 'charter', name: 'Private Charter', blurb: 'Captain & crew, your day', icon: 'helm',
+    flow: 'timed', durations: [240, 360, 480], leadHours: 24, addons: ['provisioning'],
+    commentLabel: 'Provisions, a captain request, add-ons…' },
   { id: 'lesson', name: 'Boat-Use Lesson', blurb: 'Docking & handling practice', icon: 'lesson',
-    durations: [120], leadHours: 12 },
-  { id: 'cleaning', name: 'Cleaning & Detail', blurb: 'Washdown to full detail', icon: 'cleaning',
-    durations: [120, 180], leadHours: 12 },
+    flow: 'timed', durations: [120], leadHours: 12,
+    commentLabel: 'What you’d like to work on…' },
+  { id: 'fishing', name: 'Fishing Charter', blurb: 'Captain sets the time by the tide', icon: 'fish',
+    flow: 'dayrequest', leadHours: 24,
+    commentLabel: 'Target species, guests, requests…' },
+  { id: 'cleaning', name: 'Cleaning & Detail', blurb: 'Morning or afternoon', icon: 'cleaning',
+    flow: 'halfday', leadHours: 12,
+    commentLabel: 'What needs specific attention?' },
+  { id: 'openclose', name: 'Open / Close Boat', blurb: 'Ready to go, or buttoned up', icon: 'anchor',
+    flow: 'deadline', leadHours: 6, addons: ['provisioning'],
+    commentLabel: 'Anything specific for the crew…' },
   { id: 'provisioning', name: 'Provisioning', blurb: 'Galley stocked & chilled', icon: 'provisioning',
-    durations: [60], leadHours: 4 },
-  { id: 'maintenance', name: 'Maintenance Check', blurb: 'Engine, systems & safety', icon: 'maintenance',
-    durations: [120], leadHours: 48 },
-  { id: 'tender', name: 'Tender & Toys', blurb: 'Tender rigged, toys aboard', icon: 'tender',
-    durations: [60], leadHours: 4 },
+    flow: 'halfday', leadHours: 6,
+    commentLabel: 'Your provisioning list…' },
 ];
-const svcById = id => SERVICES.find(s => s.id === id);
+const svcById = id => SERVICES.find(s => s.id === id) || SERVICES[0];
 const durLabel = m => m % 60 === 0 ? `${m / 60}h` : `${m}m`;
+const bFlow = b => b.flow || svcById(b.serviceId).flow;
 
-/* cross-sells shown after a booking is placed */
-const CROSS_SELL = {
-  charter: { sell: 'provisioning', line: 'Most charters add provisioning — we stock the galley before you cast off.',
-    prefill: b => ({ date: b.date, start: fromMin(Math.max(toMin(DAY_START), toMin(b.start) - 120)) }) },
-  fishing: { sell: 'cleaning', line: 'After a day on the rips, have {boat} washed down and detailed.',
-    prefill: b => ({ date: b.date, start: toMin(b.end) + 120 <= toMin(DAY_END) ? b.end : null }) },
-  sunset: { sell: 'provisioning', line: 'Add wine and hors d’oeuvres — provisioned and chilled before you board.',
-    prefill: b => ({ date: b.date, start: fromMin(Math.max(toMin(DAY_START), toMin(b.start) - 120)) }) },
-  lesson: { sell: 'charter', line: 'Put the practice to work — charter with a captain aboard this weekend.',
-    prefill: b => { let d = parseLocal(b.date); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== 6 && d.getDay() !== 0);
-      return { date: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}` }; } },
-  tender: { sell: 'provisioning', line: 'Toys rigged — shall we stock the galley too?',
-    prefill: b => ({ date: b.date }) },
-};
+/* human time label for a booking across flows */
+function whenShort(b) {
+  if (b.timeTBD) return 'TBD';
+  if (b.start) return fmtTime(b.start);
+  if (bFlow(b) === 'halfday') return b.daypart === 'pm' ? 'PM' : 'AM';
+  if (bFlow(b) === 'deadline') return b.mode === 'close' ? 'Close' : (b.needBy ? fmtTime(b.needBy) : 'Open');
+  return '—';
+}
+function whenFull(b) {
+  const f = bFlow(b);
+  if (f === 'timed') return b.start ? fmtRange(b.start, b.end) : 'Time TBD';
+  if (f === 'dayrequest') return b.timeTBD ? 'Time set by the tide' : (b.start ? fmtRange(b.start, b.end) : 'Time TBD');
+  if (f === 'halfday') return b.daypart === 'pm' ? 'Afternoon' : 'Morning';
+  if (f === 'deadline') return b.mode === 'close' ? 'Close / button up' : (b.needBy ? `Open by ${fmtTime(b.needBy)}` : 'Open the boat');
+  return '';
+}
 
 /* ================= store (localStorage now, backend-shaped for later) ================= */
-const DB_KEY = 'cap_db_v1', ROLE_KEY = 'cap_role_v1', ME_KEY = 'cap_client_v1', WX_KEY = 'cap_wx_v1';
-const DB_VERSION = 2;
+const DB_KEY = 'cap_db_v1', ROLE_KEY = 'cap_role_v1', ME_KEY = 'cap_client_v1',
+      WX_KEY = 'cap_wx_v1', TIDE_KEY = 'cap_tide_v1';
+const DB_VERSION = 3;
 
 function seedDemo() {
   const clients = [
@@ -559,39 +600,49 @@ function seedDemo() {
     { id: 'cl_elena', name: 'Elena Vargas', boatName: 'Mar Azul', boatType: "50' Prestige Motor Yacht", slip: 'A-02' },
   ];
   const staff = [
-    { id: 'st_james', name: 'James Doyle', title: 'Captain' },
-    { id: 'st_sofia', name: 'Sofia Reyes', title: 'Mate & Instructor' },
-    { id: 'st_tom', name: 'Tom Brennan', title: 'Detail & Provisioning' },
+    { id: 'st_james', name: 'James Doyle', title: 'Captain', desc: 'USCG Master, 20 yrs on the Sound. Charters & offshore.' },
+    { id: 'st_sofia', name: 'Sofia Reyes', title: 'Mate & Instructor', desc: 'Handling lessons, day trips, provisioning runs.' },
+    { id: 'st_tom', name: 'Tom Brennan', title: 'Detail & Provisioning', desc: 'Wash-downs, full details, galley stocking, open/close.' },
   ];
-  const mk = (clientId, serviceId, dOff, start, durationMin, status, notes = '', createdOffH = 20, extra = {}) => {
-    const end = fromMin(toMin(start) + durationMin);
-    return { id: uid('bk'), clientId, serviceId, date: dstr(dOff), start, end, durationMin,
-      status, notes, createdAt: Date.now() - createdOffH * 3600e3, upsellOf: null,
-      createdBy: 'client', assignedTo: null, statusNote: null, ...extra };
+  const mk = (clientId, serviceId, dOff, o = {}) => {
+    const svc = svcById(serviceId);
+    const b = { id: uid('bk'), clientId, serviceId, flow: svc.flow, date: dstr(dOff),
+      start: o.start || null, end: null, durationMin: o.durationMin || null,
+      daypart: o.daypart || null, mode: o.mode || null, needBy: o.needBy || null,
+      timeTBD: !!o.timeTBD, addons: o.addons || { provisioning: false },
+      status: o.status || 'pending', notes: o.notes || '',
+      createdAt: Date.now() - (o.createdOffH == null ? 20 : o.createdOffH) * 3600e3,
+      upsellOf: null, createdBy: o.createdBy || 'client', assignedTo: o.assignedTo || null,
+      statusNote: o.statusNote || null, changeRequested: !!o.changeRequested,
+      clientSeen: o.clientSeen == null ? true : o.clientSeen };
+    if (b.start && b.durationMin) b.end = fromMin(toMin(b.start) + b.durationMin);
+    return b;
   };
+  const timeOff = [{ staffId: 'st_james', date: dstr(3) }];
   const bookings = [
-    // past — persisted confirmed derives to "completed" at read time
-    mk('cl_ava', 'sunset', -6, '18:00', 120, 'confirmed', 'Anniversary — champagne on ice', 20, { assignedTo: 'st_james' }),
-    mk('cl_ava', 'cleaning', -3, '09:00', 180, 'confirmed', '', 20, { assignedTo: 'st_tom' }),
-    mk('cl_marcus', 'fishing', -8, '06:00', 360, 'confirmed', 'Great Point rips', 20, { assignedTo: 'st_james' }),
-    mk('cl_elena', 'charter', -10, '10:00', 480, 'confirmed', 'Day trip to the Vineyard', 20, { assignedTo: 'st_james' }),
-    mk('cl_ava', 'lesson', -4, '15:00', 120, 'declined', '', 20, { statusNote: 'Our instructor was out that day — happy to rebook you.' }),
-    mk('cl_ava', 'sunset', -2, '19:00', 120, 'cancelled', '', 20, { statusNote: 'Guests came down with colds' }),
+    // past → confirmed + past derives to "completed" (service history)
+    mk('cl_ava', 'charter', -6, { start: '10:00', durationMin: 240, status: 'confirmed', assignedTo: 'st_james', notes: 'Coatue swim stop' }),
+    mk('cl_elena', 'cleaning', -3, { daypart: 'am', status: 'confirmed', assignedTo: 'st_tom' }),
+    mk('cl_marcus', 'fishing', -8, { start: '06:00', durationMin: 360, status: 'confirmed', assignedTo: 'st_james', notes: 'Great Point rips' }),
+    mk('cl_ava', 'lesson', -4, { start: '15:00', durationMin: 120, status: 'declined', statusNote: 'Our instructor was out that day — happy to rebook you.' }),
+    mk('cl_ava', 'openclose', -2, { mode: 'close', status: 'cancelled', statusNote: 'Guests headed home early' }),
     // today
-    mk('cl_ava', 'sunset', 0, '19:00', 120, 'confirmed', 'Party of 4', 20, { assignedTo: 'st_james' }),
-    mk('cl_marcus', 'charter', 0, '10:00', 240, 'confirmed', '6 guests, swim stop at Coatue', 20, { assignedTo: 'st_sofia' }),
-    mk('cl_elena', 'provisioning', 0, '08:00', 60, 'pending', 'Standing grocery list + rosé', 14),
-    // future
-    mk('cl_ava', 'cleaning', 1, '09:00', 120, 'pending', 'Before the weekend', 3),
-    mk('cl_ava', 'fishing', 3, '07:00', 360, 'confirmed', 'Two rods, live eels please'),   // unassigned — shows the gap
-    mk('cl_marcus', 'charter', 2, '10:00', 240, 'pending', 'Clients from the office', 6),
-    mk('cl_elena', 'lesson', 2, '15:00', 120, 'confirmed', '', 20, { assignedTo: 'st_sofia' }),
-    mk('cl_elena', 'sunset', 5, '18:00', 120, 'pending', '', 1),
-    // proposed by the firm (phoned-in / recommended) — await CLIENT confirmation
-    mk('cl_ava', 'maintenance', 4, '09:00', 120, 'pending', 'Annual engine service is due — proposed by your captain', 5, { createdBy: 'management' }),
-    mk('cl_marcus', 'sunset', 1, '18:00', 120, 'pending', 'As discussed by phone this morning', 2, { createdBy: 'management' }),
+    mk('cl_ava', 'charter', 0, { start: '14:00', durationMin: 240, status: 'confirmed', assignedTo: 'st_james', notes: 'Party of 4' }),
+    mk('cl_marcus', 'cleaning', 0, { daypart: 'pm', status: 'confirmed', assignedTo: 'st_tom', createdBy: 'management', clientSeen: true }),
+    // future — client requests awaiting the firm
+    mk('cl_ava', 'cleaning', 1, { daypart: 'am', status: 'pending', notes: 'Before the weekend', createdOffH: 3 }),
+    mk('cl_marcus', 'charter', 2, { start: '10:00', durationMin: 240, status: 'pending', notes: 'Clients from the office', createdOffH: 6 }),
+    mk('cl_elena', 'fishing', 2, { timeTBD: true, status: 'pending', notes: 'First time — two guests', createdOffH: 5 }),  // needs a time set
+    mk('cl_ava', 'lesson', 5, { start: '15:00', durationMin: 120, status: 'pending', createdOffH: 1 }),
+    // confirmed but unassigned (the gap the owner should see)
+    mk('cl_elena', 'charter', 3, { start: '09:00', durationMin: 480, status: 'confirmed', notes: 'Day to the Vineyard' }),
+    // firm-scheduled → notify the client (no confirmation gate)
+    mk('cl_elena', 'cleaning', 3, { daypart: 'am', status: 'confirmed', assignedTo: 'st_tom', createdBy: 'management', clientSeen: false, notes: 'Weekly detail' }),
+    mk('cl_ava', 'openclose', 4, { mode: 'open', needBy: '10:00', status: 'confirmed', assignedTo: 'st_tom', createdBy: 'management', clientSeen: false, addons: { provisioning: true } }),
+    // firm booking the client asked to change
+    mk('cl_marcus', 'charter', 6, { start: '10:00', durationMin: 360, status: 'confirmed', assignedTo: 'st_sofia', createdBy: 'management', clientSeen: true, changeRequested: true, statusNote: 'Could we push to the afternoon? Morning meeting ran long.' }),
   ];
-  return { version: DB_VERSION, seededAt: Date.now(), clients, staff, bookings };
+  return { version: DB_VERSION, seededAt: Date.now(), clients, staff, timeOff, bookings };
 }
 
 function _load() {
@@ -609,23 +660,160 @@ function _save(db) {
 
 /* derived at read time — never persisted, so midnight needs no writes */
 function displayStatus(b) {
-  if (b.status === 'confirmed') {
+  if (b.status === 'confirmed' && b.start) {
     const end = parseLocal(b.date, b.end);
     if (end < new Date()) return 'completed';
   }
   return b.status;
 }
-
-/* who a pending booking is waiting on decides its chip */
-function chipFor(b, viewer) {
+function chipFor(b) {
   const st = displayStatus(b);
-  if (st === 'pending' && b.createdBy === 'management') {
-    return { cls: 'proposed', label: viewer === 'management' ? 'awaiting client' : 'proposed' };
-  }
+  if (st === 'pending' && b.timeTBD) return { cls: 'pending', label: 'time TBD' };
   return { cls: st, label: st };
 }
-const awaitsClient = b => b.status === 'pending' && b.createdBy === 'management';
-const awaitsFirm = b => b.status === 'pending' && b.createdBy !== 'management';
+const awaitsFirm = b => b.status === 'pending';   // all pendings are client-made now
+
+const store = {
+  _db: null,
+  async init() { this._db = _load(); },
+  async listClients() { return this._db.clients; },
+  async getClient(id) { return this._db.clients.find(c => c.id === id) || null; },
+  async listBookings({ clientId, from, to } = {}) {
+    return this._db.bookings
+      .filter(b => (!clientId || b.clientId === clientId) && (!from || b.date >= from) && (!to || b.date <= to))
+      .slice()
+      .sort((a, b) => (a.date + (a.start || '99:99')).localeCompare(b.date + (b.start || '99:99')));
+  },
+  async listPending() {
+    return this._db.bookings.filter(b => b.status === 'pending')
+      .slice().sort((a, b) => a.createdAt - b.createdAt);
+  },
+  async listChangeRequests() {
+    return this._db.bookings.filter(b => b.changeRequested && (b.status === 'pending' || b.status === 'confirmed'))
+      .slice().sort((a, b) => a.createdAt - b.createdAt);
+  },
+  // firm-scheduled items the client hasn't acknowledged yet
+  async listUnseen(clientId) {
+    return this._db.bookings.filter(b => b.clientId === clientId && !b.clientSeen &&
+      b.status === 'confirmed' && b.date >= todayStr());
+  },
+  async getAvailability(date, serviceId, durationMin) {
+    const svc = svcById(serviceId);
+    // only timed bookings occupy the hour grid; half-day / day-request / deadline are firm-managed
+    const blocking = this._db.bookings.filter(b =>
+      b.date === date && b.start && (b.status === 'pending' || b.status === 'confirmed'));
+    const now = new Date();
+    const slots = [];
+    for (let m = toMin(DAY_START); m + durationMin <= toMin(DAY_END); m += SLOT_MIN) {
+      const start = fromMin(m), end = fromMin(m + durationMin);
+      const hit = blocking.find(b => m < toMin(b.end) && toMin(b.start) < m + durationMin);
+      const startAt = parseLocal(date, start);
+      let state = 'open';
+      if (hit) state = 'booked';
+      else if (startAt <= now) state = 'past';
+      else if (startAt - now < svc.leadHours * 3600e3) state = 'lead';
+      slots.push({ start, end, state, by: hit ? hit.clientId : null });
+    }
+    return slots;
+  },
+  async listStaff() { return this._db.staff; },
+  async getStaff(id) { return this._db.staff.find(s => s.id === id) || null; },
+  async addStaff({ name, title, desc }) {
+    const s = { id: uid('st'), name, title: title || 'Crew', desc: desc || '' };
+    this._db.staff.push(s); _save(this._db); return s;
+  },
+  async removeStaff(id) {
+    this._db.staff = this._db.staff.filter(s => s.id !== id);
+    this._db.timeOff = this._db.timeOff.filter(t => t.staffId !== id);
+    this._db.bookings.forEach(b => { if (b.assignedTo === id) b.assignedTo = null; });
+    _save(this._db);
+  },
+  async listTimeOff() { return this._db.timeOff; },
+  async setTimeOff(staffId, date) {
+    if (!this._db.timeOff.some(t => t.staffId === staffId && t.date === date))
+      this._db.timeOff.push({ staffId, date });
+    _save(this._db);
+  },
+  async removeTimeOff(staffId, date) {
+    this._db.timeOff = this._db.timeOff.filter(t => !(t.staffId === staffId && t.date === date));
+    _save(this._db);
+  },
+  async availableStaff(date) {
+    return this._db.staff.filter(s => !this._db.timeOff.some(t => t.staffId === s.id && t.date === date));
+  },
+  isOff(staffId, date) { return this._db.timeOff.some(t => t.staffId === staffId && t.date === date); },
+  async createBooking(p) {
+    const svc = svcById(p.serviceId);
+    if (svc.flow === 'timed') {
+      const slots = await this.getAvailability(p.date, p.serviceId, p.durationMin);
+      const slot = slots.find(s => s.start === p.start);
+      if (!slot || slot.state === 'booked') throw new Error('slot_taken');
+      if (slot.state === 'past') throw new Error('slot_past');
+    }
+    const b = {
+      id: uid('bk'), clientId: p.clientId, serviceId: p.serviceId, flow: svc.flow,
+      date: p.date, start: p.start || null, end: null, durationMin: p.durationMin || null,
+      daypart: p.daypart || null, mode: p.mode || null, needBy: p.needBy || null,
+      timeTBD: !!p.timeTBD, addons: p.addons || { provisioning: false },
+      status: p.status || 'pending', notes: p.notes || '', createdAt: Date.now(),
+      upsellOf: p.upsellOf || null, createdBy: p.createdBy || 'client', assignedTo: null,
+      statusNote: null, changeRequested: false,
+      clientSeen: p.createdBy === 'management' ? false : true,
+    };
+    if (b.start && b.durationMin) b.end = fromMin(toMin(b.start) + b.durationMin);
+    this._db.bookings.push(b);
+    _save(this._db);
+    return b;
+  },
+  async updateBookingStatus(id, status, note) {
+    const b = this._db.bookings.find(x => x.id === id);
+    if (!b) throw new Error('not_found');
+    b.status = status;
+    if (note !== undefined) b.statusNote = note || null;
+    _save(this._db);
+    return b;
+  },
+  async assignBooking(id, staffId) {
+    const b = this._db.bookings.find(x => x.id === id);
+    if (!b) throw new Error('not_found');
+    b.assignedTo = staffId || null;
+    _save(this._db);
+    return b;
+  },
+  async setBookingTime(id, start, durationMin) {
+    const b = this._db.bookings.find(x => x.id === id);
+    if (!b) throw new Error('not_found');
+    b.start = start; b.durationMin = durationMin; b.end = fromMin(toMin(start) + durationMin);
+    b.timeTBD = false; b.clientSeen = false;   // client is notified of the set time
+    _save(this._db);
+    return b;
+  },
+  async markSeen(id) {
+    const b = this._db.bookings.find(x => x.id === id);
+    if (b) { b.clientSeen = true; _save(this._db); }
+  },
+  async requestChange(id, note) {
+    const b = this._db.bookings.find(x => x.id === id);
+    if (b) { b.changeRequested = true; b.statusNote = note || null; b.clientSeen = true; _save(this._db); }
+  },
+  async resolveChange(id) {
+    const b = this._db.bookings.find(x => x.id === id);
+    if (b) { b.changeRequested = false; _save(this._db); }
+  },
+  async resetDemo() {
+    try { localStorage.removeItem(DB_KEY); localStorage.removeItem(WX_KEY); localStorage.removeItem(TIDE_KEY); } catch (e) {}
+    this._db = _load();
+  },
+};
+
+/* role & identity — become real auth when a backend lands */
+function getRole() { try { return localStorage.getItem(ROLE_KEY) || 'client'; } catch (e) { return 'client'; } }
+function setRole(r) { try { localStorage.setItem(ROLE_KEY, r); } catch (e) {} }
+function getMeId() { try { return localStorage.getItem(ME_KEY) || 'cl_ava'; } catch (e) { return 'cl_ava'; } }
+function setMeId(id) { try { localStorage.setItem(ME_KEY, id); } catch (e) {} }
+async function getMe() { return (await store.getClient(getMeId())) || (await store.listClients())[0]; }
+
+const CLIENT_COLORS = { cl_ava: '#3d8fb5', cl_marcus: '#4fc78f', cl_elena: '#c8a45e' };
 
 /* ================= bottom sheet ================= */
 let sheetDismiss = null;
@@ -638,8 +826,7 @@ function closeSheet() {
   $('sheet-wrap').classList.add('hidden');
   sheetDismiss = null;
 }
-/* optional-message prompt for declines / cancels / withdrawals */
-function promptWithMessage({ title, sub, placeholder, cta, keep = 'Keep it', danger = true }) {
+function promptWithMessage({ title, sub, placeholder, cta, keep = 'Never mind', danger = true }) {
   return new Promise(resolve => {
     openSheet(`
       <h2>${esc(title)}</h2>
@@ -658,7 +845,7 @@ function promptWithMessage({ title, sub, placeholder, cta, keep = 'Keep it', dan
 /* ================= add-to-calendar ================= */
 function calDates(b) {   // floating local times — lands at marina-local wall clock
   const d = b.date.replace(/-/g, '');
-  return [`${d}T${b.start.replace(':', '')}00`, `${d}T${b.end.replace(':', '')}00`];
+  return [`${d}T${(b.start || '09:00').replace(':', '')}00`, `${d}T${(b.end || '10:00').replace(':', '')}00`];
 }
 function calMeta(b, client, crew) {
   const svc = svcById(b.serviceId);
@@ -683,98 +870,26 @@ function icsHref(b, client, crew) {
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 }
+function dayOffIcs(staff, date) {   // all-day VEVENT
+  const d = date.replace(/-/g, '');
+  const next = dstr(0);
+  const dd = parseLocal(date); dd.setDate(dd.getDate() + 1);
+  const end = `${dd.getFullYear()}${pad2(dd.getMonth() + 1)}${pad2(dd.getDate())}`;
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Captain//EN', 'BEGIN:VEVENT',
+    `UID:off-${staff.id}-${d}@captain`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${end}`,
+    `SUMMARY:${staff.name} — day off`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+}
 
-const store = {
-  _db: null,
-  async init() { this._db = _load(); },
-  async listClients() { return this._db.clients; },
-  async getClient(id) { return this._db.clients.find(c => c.id === id) || null; },
-  async listBookings({ clientId, from, to } = {}) {
-    return this._db.bookings
-      .filter(b => (!clientId || b.clientId === clientId) && (!from || b.date >= from) && (!to || b.date <= to))
-      .slice()
-      .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
-  },
-  async listPending() {
-    return this._db.bookings.filter(b => b.status === 'pending')
-      .slice().sort((a, b) => a.createdAt - b.createdAt);
-  },
-  async getAvailability(date, serviceId, durationMin) {
-    const svc = svcById(serviceId);
-    const blocking = this._db.bookings.filter(b =>
-      b.date === date && (b.status === 'pending' || b.status === 'confirmed'));
-    const now = new Date();
-    const slots = [];
-    const firstStart = svc.eveningOnly ? Math.max(toMin(DAY_START), 17 * 60) : toMin(DAY_START);
-    for (let m = firstStart; m + durationMin <= toMin(DAY_END); m += SLOT_MIN) {
-      const start = fromMin(m), end = fromMin(m + durationMin);
-      const hit = blocking.find(b => m < toMin(b.end) && toMin(b.start) < m + durationMin);
-      const startAt = parseLocal(date, start);
-      let state = 'open';
-      if (hit) state = 'booked';
-      else if (startAt <= now) state = 'past';
-      else if (startAt - now < svc.leadHours * 3600e3) state = 'lead';
-      slots.push({ start, end, state, by: hit ? hit.clientId : null });
-    }
-    return slots;
-  },
-  async listStaff() { return this._db.staff; },
-  async getStaff(id) { return this._db.staff.find(s => s.id === id) || null; },
-  async createBooking({ clientId, serviceId, date, start, durationMin, notes, upsellOf, createdBy }) {
-    // re-validate at write time — the slot may have been taken since it was rendered
-    // ('lead' is allowed: short notice is a preference, not a hard block)
-    const slots = await this.getAvailability(date, serviceId, durationMin);
-    const slot = slots.find(s => s.start === start);
-    if (!slot || slot.state === 'booked') throw new Error('slot_taken');
-    if (slot.state === 'past') throw new Error('slot_past');
-    const b = { id: uid('bk'), clientId, serviceId, date, start,
-      end: fromMin(toMin(start) + durationMin), durationMin,
-      status: 'pending', notes: notes || '', createdAt: Date.now(), upsellOf: upsellOf || null,
-      createdBy: createdBy || 'client', assignedTo: null, statusNote: null };
-    this._db.bookings.push(b);
-    _save(this._db);
-    return b;
-  },
-  async updateBookingStatus(id, status, note) {
-    const b = this._db.bookings.find(x => x.id === id);
-    if (!b) throw new Error('not_found');
-    b.status = status;
-    if (note !== undefined) b.statusNote = note || null;
-    _save(this._db);
-    return b;
-  },
-  async assignBooking(id, staffId) {
-    const b = this._db.bookings.find(x => x.id === id);
-    if (!b) throw new Error('not_found');
-    b.assignedTo = staffId || null;
-    _save(this._db);
-    return b;
-  },
-  async resetDemo() {
-    try { localStorage.removeItem(DB_KEY); localStorage.removeItem(WX_KEY); } catch (e) {}
-    this._db = _load();
-  },
-};
-
-/* role & identity — become real auth when a backend lands */
-function getRole() { try { return localStorage.getItem(ROLE_KEY) || 'client'; } catch (e) { return 'client'; } }
-function setRole(r) { try { localStorage.setItem(ROLE_KEY, r); } catch (e) {} }
-function getMeId() { try { return localStorage.getItem(ME_KEY) || 'cl_ava'; } catch (e) { return 'cl_ava'; } }
-function setMeId(id) { try { localStorage.setItem(ME_KEY, id); } catch (e) {} }
-async function getMe() { return (await store.getClient(getMeId())) || (await store.listClients())[0]; }
-
-const CLIENT_COLORS = { cl_ava: '#3d8fb5', cl_marcus: '#4fc78f', cl_elena: '#c8a45e' };
-
-/* ================= weather (Open-Meteo) ================= */
+/* ================= weather: conditions (Open-Meteo) ================= */
 const WX_CANNED = {
-  calm:   { tempMax: 78, code: 0,  windMax: 6,  gustMax: 9,  precipProb: 5,  waveFt: 0.7, sunset: '19:55' },
-  breezy: { tempMax: 72, code: 2,  windMax: 14, gustMax: 19, precipProb: 15, waveFt: 2.1, sunset: '19:55' },
-  storm:  { tempMax: 64, code: 95, windMax: 28, gustMax: 41, precipProb: 85, waveFt: 5.2, sunset: '19:55' },
+  calm:   { tempMax: 78, code: 0,  windMax: 6,  gustMax: 9,  precipProb: 5,  waveFt: 0.7 },
+  breezy: { tempMax: 72, code: 2,  windMax: 14, gustMax: 19, precipProb: 15, waveFt: 2.1 },
+  storm:  { tempMax: 64, code: 95, windMax: 28, gustMax: 41, precipProb: 85, waveFt: 5.2 },
 };
-
 async function fetchWeatherRaw() {
-  const base = `latitude=${MARINA.lat}&longitude=${MARINA.lon}&timezone=auto&forecast_days=3`;
-  const fUrl = `https://api.open-meteo.com/v1/forecast?${base}&daily=weather_code,temperature_2m_max,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph`;
+  const base = `latitude=${MARINA.lat}&longitude=${MARINA.lon}&timezone=auto&forecast_days=1`;
+  const fUrl = `https://api.open-meteo.com/v1/forecast?${base}&daily=weather_code,temperature_2m_max,wind_speed_10m_max,wind_gusts_10m_max,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph`;
   const mUrl = `https://marine-api.open-meteo.com/v1/marine?${base}&daily=wave_height_max&length_unit=imperial`;
   const opts = { signal: AbortSignal.timeout(4000) };
   const [f, m] = await Promise.allSettled([
@@ -784,46 +899,37 @@ async function fetchWeatherRaw() {
   if (f.status !== 'fulfilled') throw new Error('forecast_failed');
   return { forecast: f.value, marine: m.status === 'fulfilled' ? m.value : null };
 }
-
 async function getWeather() {
   const qp = new URLSearchParams(location.search).get('wx');
-  if (qp && WX_CANNED[qp]) return { ...WX_CANNED[qp], day: 'today', date: todayStr(), stale: false };
-
+  if (qp && WX_CANNED[qp]) return { ...WX_CANNED[qp], stale: false };
+  if (qp === 'none') return null;
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch (e) {}
   let raw = null, stale = false;
-  if (cached && Date.now() - cached.at < WX_TTL_MS) {
-    raw = cached.data;
-  } else {
+  if (cached && Date.now() - cached.at < WX_TTL_MS) raw = cached.data;
+  else {
     try {
       raw = await fetchWeatherRaw();
       try { localStorage.setItem(WX_KEY, JSON.stringify({ at: Date.now(), data: raw })); } catch (e) {}
     } catch (e) {
-      if (cached) { raw = cached.data; stale = true; }   // stale beats nothing
-      else return null;
+      if (cached) { raw = cached.data; stale = true; } else return null;
     }
   }
   try {
     const d = raw.forecast.daily;
-    const idx = new Date().getHours() >= 17 ? 1 : 0;    // evenings sell tomorrow
     const wave = raw.marine && raw.marine.daily && raw.marine.daily.wave_height_max
-      ? raw.marine.daily.wave_height_max[idx] : null;
-    const sunsetIso = d.sunset[idx] || '';
+      ? raw.marine.daily.wave_height_max[0] : null;
     return {
-      tempMax: Math.round(d.temperature_2m_max[idx]),
-      code: d.weather_code[idx],
-      windMax: Math.round(d.wind_speed_10m_max[idx]),
-      gustMax: Math.round(d.wind_gusts_10m_max[idx]),
-      precipProb: d.precipitation_probability_max[idx] ?? 0,
+      tempMax: Math.round(d.temperature_2m_max[0]),
+      code: d.weather_code[0],
+      windMax: Math.round(d.wind_speed_10m_max[0]),
+      gustMax: Math.round(d.wind_gusts_10m_max[0]),
+      precipProb: d.precipitation_probability_max[0] ?? 0,
       waveFt: wave == null ? null : Math.round(wave * 10) / 10,
-      sunset: sunsetIso.includes('T') ? sunsetIso.split('T')[1].slice(0, 5) : null,
-      day: idx === 0 ? 'today' : 'tomorrow',
-      date: dstr(idx),
       stale,
     };
   } catch (e) { return null; }
 }
-
 function wxIconAndLabel(code) {
   if (code <= 1) return { ic: IC.sun, label: 'Clear' };
   if (code === 2) return { ic: IC.cloudsun, label: 'Partly cloudy' };
@@ -834,80 +940,72 @@ function wxIconAndLabel(code) {
   if (code >= 51) return { ic: IC.rain, label: 'Rain' };
   return { ic: IC.cloud, label: 'Mixed' };
 }
-
-/* ordered upsell rules — first match wins */
-const UPSELL_RULES = [
-  { when: w => w.gustMax > 25 || (w.waveFt != null && w.waveFt > 4) || w.precipProb > 70 || w.code >= 95,
-    serviceId: 'cleaning',
-    head: 'Rough water {day}',
-    line: 'A blustery one on the sound — the perfect window to have {boat} detailed dockside instead.' },
-  { when: w => w.precipProb > 50,
-    serviceId: 'provisioning',
-    head: 'Showers likely {day}',
-    line: 'Let us restock the galley aboard {boat} so you’re ready the moment it clears.' },
-  { when: w => w.code <= 1 && w.windMax < 12,
-    serviceId: 'sunset',
-    head: 'Glass calm {day}',
-    line: 'Clear skies and light air — sunset at {sunset}. Shall we ready {boat} for an evening cruise?' },
-  { when: w => w.code <= 2 && w.windMax < 8,
-    serviceId: 'lesson',
-    head: 'Flat-calm conditions {day}',
-    line: 'Barely a ripple in the harbor — ideal for docking practice aboard {boat}.' },
-  { when: w => w.code <= 2 && w.windMax <= 18,
-    serviceId: 'fishing',
-    head: 'Light chop, {temp}° {day}',
-    line: 'Prime conditions on the rips — the albies won’t wait. Book a fishing outing?' },
-  { when: (w, weekend) => w.code <= 2 && weekend,
-    serviceId: 'charter',
-    head: 'A brilliant weekend ahead',
-    line: 'Fair skies over the sound — full-day charters still have morning departures.' },
-];
-
-function pickUpsell(wx, me) {
+/* one plain, informational line — a soft nudge, not a sales pitch */
+function conditionsBlurb(wx) {
   if (!wx) return null;
-  const dow = parseLocal(wx.date).getDay();
-  const weekend = dow === 0 || dow === 6;
-  const fill = s => s
-    .replace('{day}', wx.day)
-    .replace('{boat}', me.boatName)
-    .replace('{sunset}', wx.sunset ? fmtTime(wx.sunset) : 'golden hour')
-    .replace('{temp}', wx.tempMax);
-  for (const r of UPSELL_RULES) {
-    if (r.when(wx, weekend)) {
-      return { serviceId: r.serviceId, head: fill(r.head), line: fill(r.line), date: wx.date };
-    }
-  }
-  return null;
+  if (wx.gustMax > 25 || (wx.waveFt != null && wx.waveFt > 4) || wx.code >= 95)
+    return 'Snotty out there today — a good day for dock work rather than a run offshore.';
+  if (wx.precipProb > 60) return 'Wet one on the way — worth keeping an eye on the radar.';
+  if (wx.code <= 2 && wx.windMax < 12) return 'Light air and easy seas — good stretch to be out.';
+  if (wx.code <= 2) return 'Fair skies with a bit of breeze — a nice day on the water.';
+  return 'Mixed skies today — should be workable out on the Sound.';
 }
 
-/* schedule-based upsell: find an open slot adjacent to a booked one in the next 3 days */
-async function scheduleUpsell(serviceId = 'sunset') {
-  const svc = svcById(serviceId);
-  const dur = svc.durations[0];
-  for (let off = 0; off < 3; off++) {
-    const date = dstr(off);
-    const slots = await store.getAvailability(date, serviceId, dur);
-    for (let i = 0; i < slots.length; i++) {
-      if (slots[i].state !== 'open') continue;
-      const nb = (slots[i - 1] && slots[i - 1].state === 'booked') ? slots[i - 1]
-               : (slots[i + 1] && slots[i + 1].state === 'booked') ? slots[i + 1] : null;
-      if (nb) {
-        return { serviceId, date, start: slots[i].start,
-          text: `${fmtRange(nb.start, nb.end)} is spoken for ${dayWord(date)}, but ${fmtRange(slots[i].start, slots[i].end)} is still open for a ${svc.name.toLowerCase()}.` };
+/* ================= weather: tides (NOAA CO-OPS, keyless) ================= */
+async function getTides() {
+  const qp = new URLSearchParams(location.search).get('tide');
+  if (qp === 'demo') return { nextHigh: '3:40 PM', nextLow: '9:22 PM', phase: 'rising', rateFtHr: 0.9 };
+  if (qp === 'none') return null;
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(TIDE_KEY) || 'null'); } catch (e) {}
+  let preds = null;
+  if (cached && Date.now() - cached.at < TIDE_TTL_MS) preds = cached.preds;
+  else {
+    try {
+      const url = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions`
+        + `&application=captain&datum=MLLW&station=${TIDE_STATION}&time_zone=lst_ldt`
+        + `&units=english&interval=hilo&date=today&format=json`;
+      const r = await fetch(url, { signal: AbortSignal.timeout(4000) });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      preds = j.predictions || [];
+      try { localStorage.setItem(TIDE_KEY, JSON.stringify({ at: Date.now(), preds })); } catch (e) {}
+    } catch (e) {
+      if (cached) preds = cached.preds; else return null;
+    }
+  }
+  return computeTides(preds);
+}
+function parseNoaaTime(t) {   // "2026-07-27 15:40" → local Date
+  const [d, tm] = t.split(' ');
+  if (!d || !tm) return null;
+  return parseLocal(d, tm);
+}
+function computeTides(preds) {
+  try {
+    const now = new Date();
+    const ex = preds.map(p => ({ when: parseNoaaTime(p.t), v: parseFloat(p.v), type: p.type }))
+      .filter(x => x.when).sort((a, b) => a.when - b.when);
+    if (!ex.length) return null;
+    const future = ex.filter(x => x.when > now);
+    const past = ex.filter(x => x.when <= now);
+    const nextHigh = future.find(x => x.type === 'H');
+    const nextLow = future.find(x => x.type === 'L');
+    const prev = past[past.length - 1], next = future[0];
+    let phase = null, rateFtHr = null;
+    if (next) {
+      phase = next.type === 'H' ? 'rising' : 'falling';
+      if (prev) {
+        const hrs = (next.when - prev.when) / 3600e3;
+        if (hrs > 0) rateFtHr = Math.round((Math.abs(next.v - prev.v) / hrs) * 10) / 10;
       }
     }
-  }
-  // fallback: first open slot at all
-  for (let off = 0; off < 3; off++) {
-    const date = dstr(off);
-    const slots = await store.getAvailability(date, serviceId, dur);
-    const s = slots.find(x => x.state === 'open');
-    if (s) {
-      return { serviceId, date, start: s.start,
-        text: `${fmtRange(s.start, s.end)} ${dayWord(date)} is open — evenings book out fast this time of year.` };
-    }
-  }
-  return null;
+    return {
+      nextHigh: nextHigh ? fmtClock(nextHigh.when) : null,
+      nextLow: nextLow ? fmtClock(nextLow.when) : null,
+      phase, rateFtHr,
+    };
+  } catch (e) { return null; }
 }
 
 /* ================= tabs / routing ================= */
@@ -935,16 +1033,19 @@ let currentTab = null;
 async function renderTabs() {
   const role = getRole();
   const tabs = ROLE_TABS[role];
-  const pending = role === 'management' ? (await store.listPending()).filter(awaitsFirm).length : 0;
+  let todo = 0;
+  if (role === 'management') {
+    todo = (await store.listPending()).length + (await store.listChangeRequests()).length;
+  }
   $('tabs').innerHTML = tabs.map(t => `
     <button data-tab="${t.id}" class="${t.id === currentTab ? 'on' : ''}">
       ${t.ic}${t.label}
-      ${t.id === 'queue' && pending ? `<span class="nbadge">${pending}</span>` : ''}
+      ${t.id === 'queue' && todo ? `<span class="nbadge">${todo}</span>` : ''}
     </button>`).join('');
   $('tabs').querySelectorAll('button').forEach(b => {
     b.onclick = () => {
       haptic();
-      if (b.dataset.tab === 'book' && BK.step === 'done') resetBK();
+      if (b.dataset.tab === 'book' && (BK.step === 'done' || BK.step === 'confirm')) resetBK();
       showView(b.dataset.tab);
     };
   });
@@ -971,128 +1072,109 @@ async function renderHome() {
       <h2>${greet}, ${esc(me.name.split(' ')[0])}</h2>
       <div class="sub">${esc(me.boatName)} · Slip ${esc(me.slip)}</div>
     </div>
-    <div id="confirm-card"></div>
-    <div class="card" id="wx-card"><div class="empty">Checking conditions on the sound…</div></div>
+    <div id="notify-card"></div>
+    <div class="card" id="wx-card"><div class="empty">Checking the harbor…</div></div>
     <h3 class="label">Today on the water</h3>
-    <div class="card" id="today-card"></div>
-    <div id="gap-card"></div>`;
+    <div class="card" id="today-card"></div>`;
 
-  // bookings the firm made for this client — they need the client's confirmation
-  const proposed = (await store.listBookings({ clientId: me.id, from: todayStr() })).filter(awaitsClient);
-  if (proposed.length) {
-    $('confirm-card').innerHTML = `
+  const staff = await store.listStaff();
+
+  // firm-scheduled items the client hasn't acknowledged — notify, not confirm
+  const unseen = await store.listUnseen(me.id);
+  if (unseen.length) {
+    $('notify-card').innerHTML = `
       <div class="card" style="border-color:rgba(200,164,94,.35)">
-        <h3 class="label">Needs your confirmation</h3>
-        ${proposed.map(b => {
+        <h3 class="label">New from your captain</h3>
+        ${unseen.map(b => {
           const svc = svcById(b.serviceId);
           return `
           <div style="padding:4px 0 14px">
             <div class="bkrow" style="padding-top:0">
-              <div class="when">${fmtTime(b.start)}</div>
+              <div class="when">${esc(whenShort(b))}</div>
               <div class="what">
                 <div class="svc">${esc(svc.name)}</div>
-                <div class="note">${esc(fmtDate(b.date))}${b.notes ? ' · ' + esc(b.notes) : ''}</div>
+                <div class="note">${esc(fmtDate(b.date))} · ${esc(whenFull(b))}${b.notes ? ' · ' + esc(b.notes) : ''}</div>
               </div>
-              <span class="badge proposed">proposed</span>
             </div>
             <div class="btnrow">
-              <button class="btn small" data-accept="${b.id}">Confirm</button>
-              <button class="btn ghost small" data-refuse="${b.id}">Decline</button>
+              <button class="btn small" data-ok="${b.id}">Looks good</button>
+              <button class="btn ghost small" data-change="${b.id}">Request a change</button>
             </div>
           </div>`;
         }).join('')}
       </div>`;
-    $('confirm-card').querySelectorAll('[data-accept]').forEach(btn => btn.onclick = async () => {
-      haptic();
-      await store.updateBookingStatus(btn.dataset.accept, 'confirmed');
-      toast('Confirmed — see you on the water.');
-      renderHome(); renderTabs();
+    $('notify-card').querySelectorAll('[data-ok]').forEach(btn => btn.onclick = async () => {
+      haptic(); await store.markSeen(btn.dataset.ok); toast('Thanks — noted.'); renderHome(); renderTabs();
     });
-    $('confirm-card').querySelectorAll('[data-refuse]').forEach(btn => btn.onclick = async () => {
+    $('notify-card').querySelectorAll('[data-change]').forEach(btn => btn.onclick = async () => {
       const r = await promptWithMessage({
-        title: 'Decline this booking?',
-        sub: 'Your captain will see your message.',
-        placeholder: 'Optional — e.g. “That week doesn’t work; how about the following Monday?”',
-        cta: 'Decline booking',
+        title: 'Request a change', danger: false, cta: 'Send to your captain', keep: 'Never mind',
+        sub: 'We’ll get right back to you — this doesn’t cancel anything.',
+        placeholder: 'e.g. “Could we push this to the afternoon?”',
       });
       if (!r.ok) return;
-      await store.updateBookingStatus(btn.dataset.refuse, 'declined', r.msg);
-      toast('Declined.');
+      await store.requestChange(btn.dataset.change, r.msg);
+      toast('Sent — your captain will follow up.');
       renderHome(); renderTabs();
     });
   }
 
-  // today's bookings (or next up) — proposed ones live in the confirmation card instead
-  const staff = await store.listStaff();
+  // today's bookings (or next up)
   const todays = (await store.listBookings({ clientId: me.id, from: todayStr(), to: todayStr() }))
-    .filter(b => ['pending', 'confirmed'].includes(displayStatus(b)) && !awaitsClient(b));
+    .filter(b => ['pending', 'confirmed'].includes(displayStatus(b)));
   const tc = $('today-card');
   if (todays.length) {
     tc.innerHTML = todays.map(b => bkRowHtml(b, staff)).join('');
   } else {
     const next = (await store.listBookings({ clientId: me.id, from: dstr(1) }))
-      .filter(b => ['pending', 'confirmed'].includes(b.status) && !awaitsClient(b))[0];
+      .filter(b => ['pending', 'confirmed'].includes(b.status))[0];
     tc.innerHTML = next
       ? `<div class="faint" style="margin-bottom:6px">Nothing today — next up:</div>
          <div class="muted" style="margin-bottom:8px">${esc(fmtDate(next.date))}</div>${bkRowHtml(next, staff)}`
-      : `<div class="empty">A clear day on the calendar.<br>The sound is yours — shall we change that?</div>`;
+      : `<div class="empty">A clear day on the calendar.<br>The Sound is yours whenever you’re ready.</div>`;
   }
 
-  // weather + upsell (async — don't block the page)
-  const wx = await getWeather();
-  const wxCard = $('wx-card');
-  if (currentTab !== 'home') return;   // user navigated away while fetching
-  const upsell = pickUpsell(wx, me);
-  if (wx) {
+  // boater brief: conditions + tides + NOAA link + a soft nudge
+  const [wx, tide] = await Promise.all([getWeather(), getTides()]);
+  if (currentTab !== 'home') return;
+  const nudge = conditionsBlurb(wx);
+  const condLine = wx ? (() => {
     const { ic, label } = wxIconAndLabel(wx.code);
-    wxCard.innerHTML = `
+    return `
       <div class="wx-top">
         <div class="wx-icon">${ic}</div>
         <div>
           <span class="wx-temp">${wx.tempMax}°</span>
-          <div class="wx-cond">${label} · ${wx.day === 'tomorrow' ? 'tomorrow’s outlook' : 'today on Nantucket Sound'}${wx.stale ? ' · earlier reading' : ''}</div>
+          <div class="wx-cond">${label} on Nantucket Sound${wx.stale ? ' · earlier reading' : ''}</div>
         </div>
       </div>
       <div class="wx-rows">
         <span>Wind <b>${wx.windMax} mph</b></span>
         <span>Gusts <b>${wx.gustMax}</b></span>
-        ${wx.waveFt != null ? `<span>Waves <b>${wx.waveFt} ft</b></span>` : ''}
+        ${wx.waveFt != null ? `<span>Seas <b>${wx.waveFt} ft</b></span>` : ''}
         <span>Rain <b>${wx.precipProb}%</b></span>
-        ${wx.sunset ? `<span>Sunset <b>${fmtTime(wx.sunset)}</b></span>` : ''}
-      </div>
-      ${upsell ? `
-      <div class="upsell">
-        <div class="head">${esc(upsell.head)}</div>
-        <div class="line">${esc(upsell.line)}</div>
-        <button class="btn" id="upsell-cta">Book the ${esc(svcById(upsell.serviceId).name.toLowerCase())} →</button>
-      </div>` : ''}`;
-    if (upsell) $('upsell-cta').onclick = () => { haptic(); startBooking(upsell.serviceId, { date: upsell.date }); };
-  } else {
-    wxCard.innerHTML = `<div class="faint">Marine forecast unavailable right now.</div>`;
-  }
-
-  // schedule-gap card (secondary; primary when weather missing)
-  const gap = await scheduleUpsell(upsell && upsell.serviceId !== 'cleaning' && upsell.serviceId !== 'provisioning' ? upsell.serviceId : 'sunset');
-  if (gap && currentTab === 'home') {
-    $('gap-card').innerHTML = `
-      <h3 class="label">On the books</h3>
-      <div class="card">
-        <div class="upsell" style="border-top:none;padding-top:0;margin-top:0">
-          <div class="line" style="margin-top:0">${esc(gap.text)}</div>
-          <button class="btn ghost" id="gap-cta">Take the ${esc(fmtTime(gap.start))} slot</button>
-        </div>
       </div>`;
-    $('gap-cta').onclick = () => { haptic(); startBooking(gap.serviceId, { date: gap.date, start: gap.start }); };
-  }
+  })() : `<div class="faint">Conditions unavailable right now.</div>`;
+
+  const tideBlock = tide ? `
+    <div class="tide">
+      ${tide.nextHigh ? `<div class="trow"><span>Next high</span><b>${esc(tide.nextHigh)}</b></div>` : ''}
+      ${tide.nextLow ? `<div class="trow"><span>Next low</span><b>${esc(tide.nextLow)}</b></div>` : ''}
+      ${tide.phase ? `<div class="trow"><span class="flow">${tide.phase === 'rising' ? 'Rising' : 'Falling'}</span><b>${tide.rateFtHr != null ? '≈ ' + tide.rateFtHr + ' ft/hr' : ''}</b></div>` : ''}
+    </div>` : `<div class="tide"><div class="faint">Tide times unavailable — see the NOAA forecast.</div></div>`;
+
+  $('wx-card').innerHTML = condLine + tideBlock
+    + `<a class="link" href="${NOAA_FORECAST_URL}" target="_blank" rel="noopener">Full nearshore forecast · NOAA ↗</a>`
+    + (nudge ? `<div class="nudge">${esc(nudge)}</div>` : '');
 }
 
 function bkRowHtml(b, staff = []) {
   const svc = svcById(b.serviceId);
-  const chip = chipFor(b, 'client');
-  const crew = b.status === 'confirmed' && b.assignedTo ? staff.find(s => s.id === b.assignedTo) : null;
+  const chip = chipFor(b);
+  const crew = (b.status === 'confirmed') && b.assignedTo ? staff.find(s => s.id === b.assignedTo) : null;
   return `
     <div class="bkrow">
-      <div class="when">${fmtTime(b.start)}</div>
+      <div class="when">${esc(whenShort(b))}</div>
       <div class="what">
         <div class="svc">${esc(svc.name)}</div>
         ${b.notes ? `<div class="note">${esc(b.notes)}</div>` : ''}
@@ -1102,12 +1184,15 @@ function bkRowHtml(b, staff = []) {
     </div>`;
 }
 
-/* ================= view: book (5-step flow) ================= */
+/* ================= view: book (per-flow) ================= */
 let BK = null;
-function resetBK() { BK = { step: 'services', serviceId: null, durationMin: null, date: null, start: null, notes: '', created: null, forClientId: null }; }
+function resetBK() {
+  BK = { step: 'services', serviceId: null, flow: null, forClientId: null,
+    date: null, start: null, durationMin: null, daypart: null, mode: 'open', needBy: null,
+    addons: { provisioning: false }, notes: '', created: null };
+}
 resetBK();
 
-/* the client this booking is for: the picked one (management) or me (client role) */
 async function bkClient() {
   if (getRole() === 'management' && BK.forClientId) return store.getClient(BK.forClientId);
   return getMe();
@@ -1115,13 +1200,16 @@ async function bkClient() {
 
 function startBooking(serviceId, prefill = {}) {
   const svc = svcById(serviceId);
-  BK = { step: 'date', serviceId, durationMin: svc.durations[0],
-    date: prefill.date || null, start: prefill.start || null, notes: '', created: null,
-    forClientId: prefill.forClientId || null };
+  BK = { step: 'date', serviceId, flow: svc.flow, forClientId: prefill.forClientId || null,
+    date: prefill.date || null, start: null, durationMin: svc.durations ? svc.durations[0] : null,
+    daypart: null, mode: 'open', needBy: null, addons: { provisioning: false }, notes: '', created: null };
   if (getRole() === 'management' && !BK.forClientId) BK.step = 'client';
-  else if (BK.date && BK.start) BK.step = 'confirm';
-  else if (BK.date) BK.step = 'slots';
+  else if (BK.date) BK.step = afterDateStep(svc.flow);
   showView('book');
+}
+function afterDateStep(flow) {
+  return flow === 'timed' ? 'start' : flow === 'halfday' ? 'daypart'
+    : flow === 'deadline' ? 'options' : 'confirm';   // dayrequest → confirm
 }
 
 async function renderBook() {
@@ -1133,35 +1221,12 @@ async function renderBook() {
   }
   if (BK.step === 'client') return renderBookClient(el);
   if (BK.step === 'date') return renderBookDate(el);
-  if (BK.step === 'slots') return renderBookSlots(el);
+  if (BK.step === 'start') return renderBookStart(el);
+  if (BK.step === 'duration') return renderBookDuration(el);
+  if (BK.step === 'daypart') return renderBookDaypart(el);
+  if (BK.step === 'options') return renderBookOptions(el);
   if (BK.step === 'confirm') return renderBookConfirm(el);
   if (BK.step === 'done') return renderBookDone(el);
-}
-
-/* step 0 (management only): who is this booking for? */
-async function renderBookClient(el) {
-  const clients = await store.listClients();
-  el.innerHTML = `
-    ${stepHead(el, 'New booking', 'Phoned-in or dockside — put it on the books')}
-    ${clients.map(c => `
-      <button class="card" data-cl="${c.id}" style="width:100%;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--body)">
-        <div class="qcard">
-          <div class="who">
-            <span class="name">${esc(c.name)}</span>
-            <span class="boat">${esc(c.boatName)} · ${esc(c.slip)}</span>
-          </div>
-          <div class="faint" style="margin-top:4px">${esc(c.boatType)}</div>
-        </div>
-      </button>`).join('')}
-    <div class="faint" style="text-align:center;margin-top:6px">The client will be asked to confirm in their app.</div>`;
-  el.querySelectorAll('[data-cl]').forEach(b => {
-    b.onclick = () => {
-      haptic();
-      BK.forClientId = b.dataset.cl;
-      BK.step = 'services';
-      renderBookServices(el);
-    };
-  });
 }
 
 function stepHead(el, title, sub, backTo) {
@@ -1179,6 +1244,26 @@ function wireBack(el) {
   if (b) b.onclick = () => { haptic(); BK.step = b.dataset.back; renderBook(); };
 }
 
+async function renderBookClient(el) {
+  const clients = await store.listClients();
+  el.innerHTML = `
+    ${stepHead(el, 'New booking', 'Phoned-in or dockside — put it on the books')}
+    ${clients.map(c => `
+      <button class="card" data-cl="${c.id}" style="width:100%;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--body)">
+        <div class="qcard">
+          <div class="who">
+            <span class="name">${esc(c.name)}</span>
+            <span class="boat">${esc(c.boatName)} · ${esc(c.slip)}</span>
+          </div>
+          <div class="faint" style="margin-top:4px">${esc(c.boatType)}</div>
+        </div>
+      </button>`).join('')}
+    <div class="faint" style="text-align:center;margin-top:6px">The booking is confirmed right away; the client is notified and can request a change.</div>`;
+  el.querySelectorAll('[data-cl]').forEach(b => {
+    b.onclick = () => { haptic(); BK.forClientId = b.dataset.cl; BK.step = 'services'; renderBookServices(el); };
+  });
+}
+
 async function renderBookServices(el) {
   const mgmt = getRole() === 'management';
   const c = mgmt && BK.forClientId ? await store.getClient(BK.forClientId) : null;
@@ -1191,7 +1276,6 @@ async function renderBookServices(el) {
           <div class="ticon">${IC[s.icon]}</div>
           <div class="tname">${esc(s.name)}</div>
           <div class="tblurb">${esc(s.blurb)}</div>
-          <div class="tdur">${s.durations.map(durLabel).join(' / ')}</div>
         </button>`).join('')}
     </div>`;
   wireBack(el);
@@ -1200,51 +1284,44 @@ async function renderBookServices(el) {
   });
 }
 
-function renderBookDate(el) {
-  const svc = svcById(BK.serviceId);
-  el.innerHTML = `
-    ${stepHead(el, esc(svc.name), 'Pick a day', 'services')}
+function dateStrip(selected, onId) {
+  return `
     <div class="datestrip">
       ${Array.from({ length: 14 }, (_, i) => {
         const date = dstr(i);
         const d = parseLocal(date);
         return `
-          <button class="dchip ${i === 0 ? 'today' : ''} ${BK.date === date ? 'on' : ''}" data-date="${date}">
+          <button class="dchip ${i === 0 ? 'today' : ''} ${selected === date ? 'on' : ''}" data-${onId}="${date}">
             <div class="dow">${DOWS[d.getDay()]}</div>
             <div class="num">${d.getDate()}</div>
             <div class="dot"></div>
           </button>`;
       }).join('')}
-    </div>
-    ${svc.durations.length > 1 ? `
-      <h3 class="label">Duration</h3>
-      <div class="seg" id="dur-seg">
-        ${svc.durations.map(d => `<button data-dur="${d}" class="${BK.durationMin === d ? 'on' : ''}">${durLabel(d)}</button>`).join('')}
-      </div>` : ''}
+    </div>`;
+}
+
+function renderBookDate(el) {
+  const svc = svcById(BK.serviceId);
+  el.innerHTML = `
+    ${stepHead(el, esc(svc.name), 'Pick a day', 'services')}
+    ${dateStrip(BK.date, 'date')}
     <div class="faint" style="margin:16px 4px 0">${esc(svc.blurb)} · ${svc.leadHours}h notice preferred</div>`;
   wireBack(el);
   el.querySelectorAll('[data-date]').forEach(c => {
-    c.onclick = () => { haptic(); BK.date = c.dataset.date; BK.step = 'slots'; renderBook(); };
-  });
-  const seg = el.querySelector('#dur-seg');
-  if (seg) seg.querySelectorAll('[data-dur]').forEach(b => {
-    b.onclick = () => {
-      haptic();
-      BK.durationMin = Number(b.dataset.dur);
-      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    };
+    c.onclick = () => { haptic(); BK.date = c.dataset.date; BK.step = afterDateStep(BK.flow); renderBook(); };
   });
 }
 
-async function renderBookSlots(el) {
+/* timed: pick a start (grid of open starts assuming the shortest duration) */
+async function renderBookStart(el) {
   const svc = svcById(BK.serviceId);
+  const minDur = Math.min(...svc.durations);
   el.innerHTML = `
-    ${stepHead(el, esc(svc.name), `${esc(fmtDate(BK.date))} · ${durLabel(BK.durationMin)}`, 'date')}
+    ${stepHead(el, esc(svc.name), `${esc(fmtDate(BK.date))} · pick a start`, 'date')}
     <div class="slotlist" id="slots"><div class="empty">Checking the calendar…</div></div>`;
   wireBack(el);
-  const slots = await store.getAvailability(BK.date, BK.serviceId, BK.durationMin);
-  if (BK.step !== 'slots') return;
-  // management sees who holds a slot; clients just see "Booked"
+  const slots = await store.getAvailability(BK.date, BK.serviceId, minDur);
+  if (BK.step !== 'start') return;
   let byName = () => null;
   if (getRole() === 'management') {
     const clients = await store.listClients();
@@ -1252,10 +1329,15 @@ async function renderBookSlots(el) {
   }
   const anyOpen = slots.some(s => s.state === 'open');
   $('slots').innerHTML = (anyOpen ? '' :
-      `<div class="empty">No open ${durLabel(BK.durationMin)} slots this day.<br>Try another day — or a shorter visit.</div>`)
+      `<div class="empty">No open start times this day.<br>Try another day.</div>`)
     + slots.map(s => slotHtml(s, byName(s.by))).join('');
   $('slots').querySelectorAll('.slot.open').forEach(b => {
-    b.onclick = () => { haptic(); BK.start = b.dataset.start; BK.step = 'confirm'; renderBook(); };
+    b.onclick = () => {
+      haptic(); BK.start = b.dataset.start;
+      BK.step = svc.durations.length > 1 ? 'duration' : 'confirm';
+      if (svc.durations.length === 1) BK.durationMin = svc.durations[0];
+      renderBook();
+    };
   });
 }
 function slotHtml(s, holder) {
@@ -1265,57 +1347,148 @@ function slotHtml(s, holder) {
     : s.state === 'past' ? 'Passed' : 'Short notice';
   return `
     <button class="slot ${cls}" data-start="${s.start}" ${s.state !== 'open' ? 'disabled' : ''}>
-      <span class="t">${fmtRange(s.start, s.end)}</span>
+      <span class="t">${fmtTime(s.start)}</span>
       <span class="s">${label}</span>
     </button>`;
+}
+
+/* timed: choose a duration that fits before the next booking / day end */
+async function renderBookDuration(el) {
+  const svc = svcById(BK.serviceId);
+  const slots = await store.getAvailability(BK.date, BK.serviceId, Math.min(...svc.durations));
+  const startM = toMin(BK.start);
+  const bookedStarts = slots.filter(s => s.state === 'booked').map(s => toMin(s.start));
+  const nextBooked = bookedStarts.filter(m => m > startM).sort((a, b) => a - b)[0] ?? toMin(DAY_END);
+  const fits = svc.durations.filter(d => startM + d <= Math.min(nextBooked, toMin(DAY_END)));
+  const options = fits.length ? fits : [svc.durations[0]];
+  el.innerHTML = `
+    ${stepHead(el, esc(svc.name), `${esc(fmtDate(BK.date))} · ${fmtTime(BK.start)}`, 'start')}
+    <h3 class="label">How long?</h3>
+    <div class="slotlist">
+      ${options.map(d => `
+        <button class="slot open" data-dur="${d}">
+          <span class="t">${durLabel(d)}</span>
+          <span class="s">${fmtTime(BK.start)} – ${fmtTime(fromMin(startM + d))}</span>
+        </button>`).join('')}
+    </div>`;
+  wireBack(el);
+  el.querySelectorAll('[data-dur]').forEach(b => {
+    b.onclick = () => { haptic(); BK.durationMin = Number(b.dataset.dur); BK.step = 'confirm'; renderBook(); };
+  });
+}
+
+/* half-day: morning / afternoon */
+function renderBookDaypart(el) {
+  const svc = svcById(BK.serviceId);
+  el.innerHTML = `
+    ${stepHead(el, esc(svc.name), esc(fmtDate(BK.date)), 'date')}
+    <h3 class="label">Morning or afternoon?</h3>
+    <div class="halftiles">
+      <button class="halftile" data-part="am"><div class="ht">Morning</div><div class="hs">by early afternoon</div></button>
+      <button class="halftile" data-part="pm"><div class="ht">Afternoon</div><div class="hs">by evening</div></button>
+    </div>
+    <div class="faint" style="margin:14px 4px 0">Your captain sets the exact time and crew.</div>`;
+  wireBack(el);
+  el.querySelectorAll('[data-part]').forEach(b => {
+    b.onclick = () => { haptic(); BK.daypart = b.dataset.part; BK.step = 'confirm'; renderBook(); };
+  });
+}
+
+/* deadline: open / close + optional "needed by" time */
+function renderBookOptions(el) {
+  const times = ['08:00', '09:00', '10:00', '11:00', '12:00'];
+  el.innerHTML = `
+    ${stepHead(el, 'Open / Close Boat', esc(fmtDate(BK.date)), 'date')}
+    <div class="seg" id="mode-seg">
+      <button data-mode="open" class="${BK.mode === 'open' ? 'on' : ''}">Open the boat</button>
+      <button data-mode="close" class="${BK.mode === 'close' ? 'on' : ''}">Close / button up</button>
+    </div>
+    <div id="needby-wrap">
+      <h3 class="label">Needed by <span class="faint" style="text-transform:none;letter-spacing:0">(optional)</span></h3>
+      <div class="timechips" id="needby">
+        ${times.map(t => `<button class="schip ${BK.needBy === t ? 'on' : ''}" data-time="${t}">${fmtTime(t)}</button>`).join('')}
+        <button class="schip ghosty ${!BK.needBy ? 'on' : ''}" data-time="">No set time</button>
+      </div>
+    </div>
+    <button class="btn" id="opt-next" style="margin-top:18px">Continue</button>`;
+  wireBack(el);
+  const syncNeedby = () => $('needby-wrap').style.display = BK.mode === 'open' ? '' : 'none';
+  syncNeedby();
+  el.querySelectorAll('#mode-seg [data-mode]').forEach(b => b.onclick = () => {
+    haptic(); BK.mode = b.dataset.mode;
+    el.querySelectorAll('#mode-seg button').forEach(x => x.classList.toggle('on', x === b));
+    if (BK.mode === 'close') BK.needBy = null;
+    syncNeedby();
+  });
+  el.querySelectorAll('#needby [data-time]').forEach(b => b.onclick = () => {
+    haptic(); BK.needBy = b.dataset.time || null;
+    el.querySelectorAll('#needby .schip').forEach(x => x.classList.toggle('on', x === b));
+  });
+  $('opt-next').onclick = () => { haptic(); BK.step = 'confirm'; renderBook(); };
 }
 
 async function renderBookConfirm(el) {
   const svc = svcById(BK.serviceId);
   const mgmt = getRole() === 'management';
   const who = await bkClient();
-  const end = fromMin(toMin(BK.start) + BK.durationMin);
+  const canAddon = svc.addons && svc.addons.includes('provisioning');
+  const tempB = { serviceId: BK.serviceId, flow: BK.flow, start: BK.start, durationMin: BK.durationMin,
+    daypart: BK.daypart, mode: BK.mode, needBy: BK.needBy, timeTBD: BK.flow === 'dayrequest' };
+  if (tempB.start && tempB.durationMin) tempB.end = fromMin(toMin(tempB.start) + tempB.durationMin);
   el.innerHTML = `
-    ${stepHead(el, mgmt ? 'Confirm booking' : 'Confirm request', esc(svc.name), 'slots')}
+    ${stepHead(el, mgmt ? 'Confirm booking' : 'Confirm request', esc(svc.name), backStepFor(BK.flow))}
     <div class="card">
       <div class="sumrow"><span class="k">Service</span><span class="v">${esc(svc.name)}</span></div>
       ${mgmt ? `<div class="sumrow"><span class="k">Client</span><span class="v">${esc(who.name)}</span></div>` : ''}
       <div class="sumrow"><span class="k">Boat</span><span class="v">${esc(who.boatName)}</span></div>
       <div class="sumrow"><span class="k">Date</span><span class="v">${esc(fmtDate(BK.date))}</span></div>
-      <div class="sumrow"><span class="k">Time</span><span class="v">${fmtRange(BK.start, end)}</span></div>
-      <textarea class="notes" id="bk-notes" placeholder="Anything the crew should know? (guests, preferences, requests)">${esc(BK.notes)}</textarea>
+      <div class="sumrow"><span class="k">When</span><span class="v">${esc(whenFull(tempB))}</span></div>
+      ${canAddon ? `
+      <div class="addon">
+        <div class="k">Add provisioning<div class="d">Galley stocked & chilled before you board</div></div>
+        <div class="toggle ${BK.addons.provisioning ? 'on' : ''}" id="prov-toggle"></div>
+      </div>` : ''}
+      <textarea class="notes" id="bk-notes" placeholder="${esc(svc.commentLabel)}">${esc(BK.notes)}</textarea>
     </div>
     <button class="btn" id="bk-submit">${mgmt ? `Book for ${esc(who.name.split(' ')[0])}` : 'Request booking'}</button>
     <div class="faint" style="text-align:center;margin-top:10px">${mgmt
-      ? `${esc(who.name.split(' ')[0])} will be asked to confirm in the app.`
-      : 'Your captain confirms every request personally.'}</div>`;
+      ? `Confirmed now — ${esc(who.name.split(' ')[0])} is notified and can request a change.`
+      : (BK.flow === 'dayrequest' ? 'Your captain sets the time by the tide and confirms.' : 'Your captain confirms every request personally.')}</div>`;
   wireBack(el);
+  const pt = $('prov-toggle');
+  if (pt) pt.onclick = () => { haptic(); BK.addons.provisioning = !BK.addons.provisioning; pt.classList.toggle('on', BK.addons.provisioning); };
   $('bk-submit').onclick = async () => {
     haptic();
     BK.notes = $('bk-notes').value.trim();
     try {
       const who2 = await bkClient();
       BK.created = await store.createBooking({
-        clientId: who2.id, serviceId: BK.serviceId, date: BK.date, start: BK.start,
-        durationMin: BK.durationMin, notes: BK.notes, upsellOf: BK.upsellOf || null,
-        createdBy: mgmt ? 'management' : 'client',
+        clientId: who2.id, serviceId: BK.serviceId, date: BK.date,
+        start: BK.flow === 'timed' ? BK.start : null,
+        durationMin: BK.flow === 'timed' ? BK.durationMin : null,
+        daypart: BK.flow === 'halfday' ? BK.daypart : null,
+        mode: BK.flow === 'deadline' ? BK.mode : null,
+        needBy: BK.flow === 'deadline' ? BK.needBy : null,
+        timeTBD: BK.flow === 'dayrequest',
+        addons: { provisioning: !!BK.addons.provisioning },
+        notes: BK.notes, createdBy: mgmt ? 'management' : 'client',
+        status: mgmt ? 'confirmed' : 'pending',
       });
       BK.step = 'done';
       renderBook();
-      renderTabs();   // management badge may change
+      renderTabs();
     } catch (e) {
-      if (e.message === 'slot_taken') {
-        toast('That slot was just taken — pick another.');
-        BK.start = null; BK.step = 'slots'; renderBook();
-      } else if (e.message === 'slot_past') {
-        toast('That time has passed — pick another.');
-        BK.start = null; BK.step = 'slots'; renderBook();
-      } else {
-        toast('Something went wrong — try again.');
-      }
+      if (e.message === 'slot_taken') { toast('That start was just taken — pick another.'); BK.start = null; BK.step = 'start'; renderBook(); }
+      else if (e.message === 'slot_past') { toast('That time has passed — pick another.'); BK.start = null; BK.step = 'start'; renderBook(); }
+      else toast('Something went wrong — try again.');
     }
   };
 }
+function backStepFor(flow) {
+  return flow === 'timed' ? (svcHasDur() ? 'duration' : 'start')
+    : flow === 'halfday' ? 'daypart' : flow === 'deadline' ? 'options' : 'date';
+}
+function svcHasDur() { const s = svcById(BK.serviceId); return s.durations && s.durations.length > 1; }
 
 async function renderBookDone(el) {
   const b = BK.created;
@@ -1323,42 +1496,25 @@ async function renderBookDone(el) {
   const mgmt = getRole() === 'management';
   const who = (await store.getClient(b.clientId)) || (await getMe());
   const first = who.name.split(' ')[0];
-  const xs = CROSS_SELL[b.serviceId];
-  const xsSvc = xs ? svcById(xs.sell) : null;
   el.innerHTML = `
     <div class="card" style="text-align:center;padding:26px 18px 22px">
       <div class="done-ic">${IC.check}</div>
       <h2 style="font-family:var(--headline);font-weight:400;font-size:22px">${mgmt ? `Booked for ${esc(first)}` : 'Request sent'}</h2>
-      <div class="muted" style="margin-top:8px">${esc(svc.name)} · ${esc(fmtDate(b.date))} · ${fmtRange(b.start, b.end)}</div>
-      <div style="margin-top:12px"><span class="badge ${mgmt ? 'proposed' : 'pending'}">${mgmt ? 'awaiting client' : 'pending'}</span></div>
+      <div class="muted" style="margin-top:8px">${esc(svc.name)} · ${esc(fmtDate(b.date))} · ${esc(whenFull(b))}</div>
+      ${b.addons && b.addons.provisioning ? `<div class="faint" style="margin-top:6px">＋ provisioning</div>` : ''}
+      <div style="margin-top:12px"><span class="badge ${mgmt ? 'confirmed' : 'pending'}">${mgmt ? 'confirmed' : 'pending'}</span></div>
       <div class="faint" style="margin-top:12px">${mgmt
-        ? `${esc(first)} will be asked to confirm in the app — the slot is held meanwhile.`
-        : 'Pending confirmation from your captain — we’ll be in touch shortly.'}</div>
+        ? `${esc(first)} has been notified and can request a change.`
+        : (b.timeTBD ? 'Your captain will set the time by the tide and confirm.' : 'Pending confirmation from your captain — we’ll be in touch shortly.')}</div>
     </div>
-    ${xs ? `
-    <div class="card">
-      <h3 class="label">While we’re at it</h3>
-      <div class="line muted" style="line-height:1.45;margin-bottom:12px">${esc(xs.line.replace('{boat}', who.boatName))}</div>
-      <button class="btn ghost" id="xs-cta">Add ${esc(xsSvc.name.toLowerCase())}</button>
-    </div>` : ''}
-    <button class="btn ghost" id="see-appts" style="margin-top:2px">${mgmt ? 'Back to requests' : 'View my trips'}</button>`;
-  if (xs) {
-    $('xs-cta').onclick = () => {
-      haptic();
-      const pre = xs.prefill ? xs.prefill(b) : {};
-      if (mgmt) pre.forClientId = b.clientId;
-      const upOf = b.id;
-      startBooking(xs.sell, pre);
-      BK.upsellOf = upOf;
-    };
-  }
+    <button class="btn ghost" id="see-appts">${mgmt ? 'Back to requests' : 'View my trips'}</button>`;
   $('see-appts').onclick = () => { haptic(); resetBK(); showView(mgmt ? 'queue' : 'appts'); };
 }
 
-/* ================= view: appointments ================= */
+/* ================= view: trips ================= */
 function crewLabel(st) {
   if (/captain/i.test(st.title)) return 'Your captain';
-  if (/instructor/i.test(st.title)) return 'Your instructor';
+  if (/instructor|mate/i.test(st.title)) return 'Your instructor';
   return 'Your crew';
 }
 
@@ -1374,47 +1530,25 @@ async function renderAppts() {
     if ((st === 'pending' || st === 'confirmed') && b.date >= today) upcoming.push(b);
     else past.push(b);
   }
-  past.reverse();   // newest first
+  past.reverse();
+  const completed = past.filter(b => displayStatus(b) === 'completed');
   el.innerHTML = `
     <h3 class="label">Upcoming</h3>
     ${upcoming.length ? upcoming.map(b => apptCardHtml(b, true, me, staff)).join('')
-      : `<div class="card"><div class="empty">Nothing on the books.<br>The sound is calling.</div></div>`}
+      : `<div class="card"><div class="empty">Nothing on the books.<br>The Sound is calling.</div></div>`}
     ${past.length ? `
       <details class="past">
-        <summary><span class="chev">${IC.chev}</span> Past · ${past.length}</summary>
+        <summary><span class="chev">${IC.chev}</span> Service history · ${past.length}</summary>
         ${past.map(b => apptCardHtml(b, false, me, staff)).join('')}
       </details>` : ''}`;
-  el.querySelectorAll('[data-cancel]').forEach(btn => {
-    btn.onclick = async () => {
-      const r = await promptWithMessage({
-        title: 'Cancel this booking?',
-        sub: 'Your captain will see your message.',
-        placeholder: 'Optional — let the crew know why',
-        cta: 'Cancel booking',
-      });
-      if (!r.ok) return;
-      haptic();
-      await store.updateBookingStatus(btn.dataset.cancel, 'cancelled', r.msg);
-      renderAppts();
-      renderTabs();
-    };
-  });
-  el.querySelectorAll('[data-accept]').forEach(btn => btn.onclick = async () => {
-    haptic();
-    await store.updateBookingStatus(btn.dataset.accept, 'confirmed');
-    toast('Confirmed — see you on the water.');
-    renderAppts(); renderTabs();
-  });
-  el.querySelectorAll('[data-refuse]').forEach(btn => btn.onclick = async () => {
+  el.querySelectorAll('[data-cancel]').forEach(btn => btn.onclick = async () => {
     const r = await promptWithMessage({
-      title: 'Decline this booking?',
-      sub: 'Your captain will see your message.',
-      placeholder: 'Optional — suggest a time that works better',
-      cta: 'Decline booking',
+      title: 'Cancel this booking?', sub: 'Your captain will see your message.',
+      placeholder: 'Optional — let the crew know why', cta: 'Cancel booking',
     });
     if (!r.ok) return;
-    await store.updateBookingStatus(btn.dataset.refuse, 'declined', r.msg);
-    toast('Declined.');
+    haptic();
+    await store.updateBookingStatus(btn.dataset.cancel, 'cancelled', r.msg);
     renderAppts(); renderTabs();
   });
 }
@@ -1422,13 +1556,12 @@ async function renderAppts() {
 function apptCardHtml(b, withActions, client, staff) {
   const svc = svcById(b.serviceId);
   const st = displayStatus(b);
-  const chip = chipFor(b, 'client');
+  const chip = chipFor(b);
   const d = parseLocal(b.date);
-  const proposed = awaitsClient(b);
-  const cancellable = withActions && !proposed && (st === 'pending' || st === 'confirmed');
-  const crew = (st === 'confirmed' || st === 'completed') && b.assignedTo
-    ? staff.find(s => s.id === b.assignedTo) : null;
-  const showCal = withActions && st === 'confirmed';
+  const cancellable = withActions && (st === 'pending' || st === 'confirmed');
+  const crew = (st === 'confirmed' || st === 'completed') && b.assignedTo ? staff.find(s => s.id === b.assignedTo) : null;
+  const showCal = withActions && st === 'confirmed' && b.start;
+  const crewWord = crew ? (st === 'completed' ? 'Serviced by' : crewLabel(crew) + ' —') : '';
   return `
     <div class="card">
       <div class="appt">
@@ -1441,15 +1574,12 @@ function apptCardHtml(b, withActions, client, staff) {
             <span class="svc">${esc(svc.name)}</span>
             <span class="badge ${chip.cls}">${esc(chip.label)}</span>
           </div>
-          <div class="time">${DOWS[d.getDay()]} · ${fmtRange(b.start, b.end)}</div>
+          <div class="time">${DOWS[d.getDay()]} · ${esc(whenFull(b))}</div>
+          ${b.addons && b.addons.provisioning ? `<div class="faint" style="margin-top:4px">＋ provisioning</div>` : ''}
           ${b.notes ? `<div class="note">${esc(b.notes)}</div>` : ''}
-          ${crew ? `<div class="crew">⚓ ${crewLabel(crew)} — ${esc(crew.name)}</div>` : ''}
+          ${crew ? `<div class="crew">⚓ ${crewWord} ${esc(crew.name)}</div>` : ''}
+          ${b.changeRequested ? `<div class="snote">Change requested — your captain will follow up.</div>` : ''}
           ${b.statusNote && (st === 'declined' || st === 'cancelled') ? `<div class="snote">“${esc(b.statusNote)}”</div>` : ''}
-          ${proposed && withActions ? `
-          <div class="actions btnrow">
-            <button class="btn small" data-accept="${b.id}">Confirm</button>
-            <button class="btn ghost small" data-refuse="${b.id}">Decline</button>
-          </div>` : ''}
           ${showCal ? `
           <div class="callinks">
             <a class="callink" href="${gcalUrl(b, client, crew)}" target="_blank" rel="noopener">Google Calendar</a>
@@ -1484,46 +1614,104 @@ async function renderSettings() {
       ${role === 'client' ? `
       <div class="setrow" style="margin-top:10px">
         <div class="k">Demo client<div class="d">Switch which client you’re browsing as</div></div>
-        <select class="picker" id="client-pick">
+        <select class="picker" id="client-pick" style="width:auto">
           ${clients.map(c => `<option value="${c.id}" ${c.id === me.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
         </select>
       </div>` : ''}
     </div>
+    ${role === 'management' ? `<h3 class="label">Team</h3><div class="card" id="team-card"></div>` : ''}
     <h3 class="label">Marina</h3>
     <div class="card">
       <div class="setrow"><div class="k">Home port</div><div class="v">${esc(MARINA.name)}</div></div>
       <div class="setrow"><div class="k">Position</div><div class="v">${MARINA.lat.toFixed(4)}, ${MARINA.lon.toFixed(4)}</div></div>
-      <div class="setrow"><div class="k">Forecast</div><div class="v">Open-Meteo</div></div>
+      <div class="setrow"><div class="k">Forecast</div><div class="v">Open-Meteo · NOAA</div></div>
     </div>
+    ${role === 'client' ? `
     <h3 class="label">Preferences</h3>
     <div class="card">
       <div class="setrow">
-        <div class="k">Notifications<div class="d">Booking confirmations · coming soon</div></div>
-        <div class="toggle"></div>
+        <div class="k">Push notifications<div class="d">Confirmations & updates · needs the backend</div></div>
+        <div class="toggle disabled"></div>
       </div>
-    </div>
+    </div>` : ''}
     <h3 class="label">Demo</h3>
     <div class="card">
       <button class="btn danger" id="reset-demo">Reset demo data</button>
       <div class="faint" style="text-align:center;margin-top:10px">Captain ${APP_VER} · demo build · no real bookings are made</div>
     </div>`;
-  el.querySelectorAll('#role-seg [data-role]').forEach(b => {
-    b.onclick = async () => {
-      haptic();
-      setRole(b.dataset.role);
-      await renderTabs();
-      showView(ROLE_TABS[b.dataset.role][0].id);
-    };
+  el.querySelectorAll('#role-seg [data-role]').forEach(b => b.onclick = async () => {
+    haptic(); setRole(b.dataset.role); await renderTabs(); showView(ROLE_TABS[b.dataset.role][0].id);
   });
   const pick = el.querySelector('#client-pick');
   if (pick) pick.onchange = () => { setMeId(pick.value); renderSettings(); };
   $('reset-demo').onclick = async () => {
-    if (!window.confirm('Reset all demo bookings to the original seed?')) return;
-    await store.resetDemo();
-    toast('Demo data reset.');
-    await renderTabs();
-    renderSettings();
+    if (!window.confirm('Reset all demo data to the original seed?')) return;
+    await store.resetDemo(); toast('Demo data reset.'); await renderTabs(); renderSettings();
   };
+  if (role === 'management') renderTeam();
+}
+
+async function renderTeam() {
+  const card = $('team-card');
+  if (!card) return;
+  const staff = await store.listStaff();
+  const timeOff = await store.listTimeOff();
+  const offFor = id => timeOff.filter(t => t.staffId === id && t.date >= todayStr()).sort((a, b) => a.date.localeCompare(b.date));
+  card.innerHTML = `
+    ${staff.map(s => {
+      const off = offFor(s.id);
+      return `
+      <div class="tmember">
+        <div style="flex:1;min-width:0">
+          <div class="nm">${esc(s.name)}</div>
+          <div class="tt">${esc(s.title)}</div>
+          ${s.desc ? `<div class="ds">${esc(s.desc)}</div>` : ''}
+          <div>${off.map(t => `<span class="offchip">${MONTHS[parseLocal(t.date).getMonth()]} ${parseLocal(t.date).getDate()} <button data-offrm="${s.id}|${t.date}">×</button></span>`).join('')}</div>
+          <button class="btn ghost small" data-addoff="${s.id}" style="margin-top:8px">＋ Day off</button>
+        </div>
+        <button class="x" data-rmstaff="${s.id}" title="Remove">×</button>
+      </div>`;
+    }).join('')}
+    <button class="btn ghost" id="add-emp" style="margin-top:14px">＋ Add employee</button>`;
+  card.querySelectorAll('[data-addoff]').forEach(b => b.onclick = () => openDayOffSheet(b.dataset.addoff));
+  card.querySelectorAll('[data-offrm]').forEach(b => b.onclick = async () => {
+    const [sid, date] = b.dataset.offrm.split('|');
+    await store.removeTimeOff(sid, date); renderTeam();
+  });
+  card.querySelectorAll('[data-rmstaff]').forEach(b => b.onclick = async () => {
+    if (!window.confirm('Remove this employee?')) return;
+    await store.removeStaff(b.dataset.rmstaff); renderTeam();
+  });
+  $('add-emp').onclick = () => openAddEmployeeSheet();
+}
+
+function openAddEmployeeSheet() {
+  openSheet(`
+    <h2>Add employee</h2>
+    <input class="field" id="emp-name" placeholder="Full name">
+    <input class="field" id="emp-title" placeholder="Role / title (e.g. Captain, Detailer)">
+    <input class="field" id="emp-desc" placeholder="Short description (optional)">
+    <div class="btnrow" style="margin-top:14px">
+      <button class="btn" id="emp-save">Add to team</button>
+      <button class="btn ghost" id="emp-cancel">Cancel</button>
+    </div>`);
+  $('emp-cancel').onclick = closeSheet;
+  $('emp-save').onclick = async () => {
+    const name = $('emp-name').value.trim();
+    if (!name) { toast('Give them a name.'); return; }
+    await store.addStaff({ name, title: $('emp-title').value.trim(), desc: $('emp-desc').value.trim() });
+    closeSheet(); toast('Added to the team.'); renderTeam();
+  };
+}
+
+function openDayOffSheet(staffId) {
+  openSheet(`
+    <h2>Add a day off</h2>
+    <div class="muted" style="margin:6px 0 12px">Pick a date — they won’t be offered for assignment that day.</div>
+    ${dateStrip(null, 'off')}`);
+  $('sheet').querySelectorAll('[data-off]').forEach(c => c.onclick = async () => {
+    haptic(); await store.setTimeOff(staffId, c.dataset.off); closeSheet(); toast('Day off added.'); renderTeam();
+  });
 }
 
 /* ================= view: management queue ================= */
@@ -1535,9 +1723,10 @@ function qcardHtml(b, c, actionsHtml) {
         <span class="name">${esc(c.name)}</span>
         <span class="boat">${esc(c.boatName)} · ${esc(c.slip || '')}</span>
       </div>
-      <div class="req"><b>${esc(svc.name)}</b> · ${esc(fmtDate(b.date))} · ${fmtRange(b.start, b.end)}</div>
+      <div class="req"><b>${esc(svc.name)}</b> · ${esc(fmtDate(b.date))} · ${esc(whenFull(b))}</div>
+      ${b.addons && b.addons.provisioning ? `<div class="faint">＋ provisioning</div>` : ''}
       ${b.notes ? `<div class="note">“${esc(b.notes)}”</div>` : ''}
-      <div class="ago">Requested ${ago(b.createdAt)}${b.upsellOf ? ' · via upsell' : ''}${b.createdBy === 'management' ? ' · booked by the firm' : ''}</div>
+      <div class="ago">Requested ${ago(b.createdAt)}</div>
       ${actionsHtml}
     </div>`;
 }
@@ -1545,30 +1734,32 @@ function qcardHtml(b, c, actionsHtml) {
 async function renderQueue() {
   const el = $('view-queue');
   const pend = await store.listPending();
+  const changes = await store.listChangeRequests();
   const clients = await store.listClients();
   const staff = await store.listStaff();
   const cname = id => (clients.find(c => c.id === id) || { name: '?' });
-  const actionable = pend.filter(awaitsFirm);
-  const waiting = pend.filter(awaitsClient);
-  // recently cancelled/declined (last 7 days, by decision time ~ createdAt fallback)
   const weekAgo = dstr(-7);
   const recent = (await store.listBookings({ from: weekAgo }))
     .filter(b => b.status === 'cancelled' || b.status === 'declined')
-    .sort((a, b2) => (b2.date + b2.start).localeCompare(a.date + a.start));
+    .sort((a, b2) => (b2.date + (b2.start || '')).localeCompare(a.date + (a.start || '')));
 
   el.innerHTML = `
     <h3 class="label">Pending requests</h3>
-    ${actionable.length ? actionable.map(b => qcardHtml(b, cname(b.clientId), `
+    ${pend.length ? pend.map(b => qcardHtml(b, cname(b.clientId), `
       <div class="btnrow" data-actions="${b.id}">
-        <button class="btn small" data-confirm="${b.id}">Confirm</button>
+        ${b.timeTBD
+          ? `<button class="btn small" data-settime="${b.id}">Set time & confirm</button>`
+          : `<button class="btn small" data-confirm="${b.id}">Confirm</button>`}
         <button class="btn ghost small" data-decline="${b.id}">Decline</button>
       </div>`)).join('')
     : `<div class="card"><div class="empty">No pending requests.<br>All clear, Captain.</div></div>`}
-    ${waiting.length ? `
-      <h3 class="label">Awaiting client confirmation</h3>
-      ${waiting.map(b => qcardHtml(b, cname(b.clientId), `
+    ${changes.length ? `
+      <h3 class="label">Change requested</h3>
+      ${changes.map(b => qcardHtml(b, cname(b.clientId), `
+        ${b.statusNote ? `<div class="snote">“${esc(b.statusNote)}”</div>` : ''}
         <div class="btnrow">
-          <button class="btn ghost small" data-withdraw="${b.id}">Withdraw</button>
+          <button class="btn small" data-openbk="${b.id}">Open</button>
+          <button class="btn ghost small" data-resolve="${b.id}">Mark handled</button>
         </div>`)).join('')}` : ''}
     ${recent.length ? `
       <details class="past">
@@ -1577,26 +1768,26 @@ async function renderQueue() {
           const c = cname(b.clientId);
           return `
           <div class="card qcard">
-            <div class="who">
-              <span class="name">${esc(c.name)}</span>
-              <span class="badge ${b.status}">${b.status}</span>
-            </div>
-            <div class="req">${esc(svcById(b.serviceId).name)} · ${esc(fmtDate(b.date))} · ${fmtRange(b.start, b.end)}</div>
+            <div class="who"><span class="name">${esc(c.name)}</span><span class="badge ${b.status}">${b.status}</span></div>
+            <div class="req">${esc(svcById(b.serviceId).name)} · ${esc(fmtDate(b.date))} · ${esc(whenFull(b))}</div>
             ${b.statusNote ? `<div class="snote">“${esc(b.statusNote)}”</div>` : ''}
           </div>`;
         }).join('')}
       </details>` : ''}`;
 
-  // Confirm expands into an assign row — confirm + assign in one gesture
-  el.querySelectorAll('[data-confirm]').forEach(btn => btn.onclick = () => {
+  el.querySelectorAll('[data-confirm]').forEach(btn => btn.onclick = async () => {
     haptic();
     const id = btn.dataset.confirm;
+    const b = (await store.listBookings()).find(x => x.id === id);
+    const avail = await store.availableStaff(b.date);
+    const offList = staff.filter(s => store.isOff(s.id, b.date));
     const row = el.querySelector(`[data-actions="${id}"]`);
     row.innerHTML = `
       <div>
         <div class="faint" style="margin-bottom:8px">Who’s on it?</div>
         <div class="staffchips">
-          ${staff.map(s => `<button class="schip" data-assign="${s.id}">${esc(s.name.split(' ')[0])}</button>`).join('')}
+          ${avail.map(s => `<button class="schip" data-assign="${s.id}">${esc(s.name.split(' ')[0])}</button>`).join('')}
+          ${offList.map(s => `<button class="schip disabled" disabled>${esc(s.name.split(' ')[0])} · off</button>`).join('')}
           <button class="schip ghosty" data-assign="">Assign later</button>
         </div>
       </div>`;
@@ -1608,30 +1799,66 @@ async function renderQueue() {
       renderQueue(); renderTabs();
     });
   });
+  el.querySelectorAll('[data-settime]').forEach(btn => btn.onclick = () => openSetTimeSheet(btn.dataset.settime));
   el.querySelectorAll('[data-decline]').forEach(btn => btn.onclick = async () => {
     const r = await promptWithMessage({
-      title: 'Decline this request?',
-      sub: 'The client will see your message.',
-      placeholder: 'Optional — e.g. “Our crew is fully booked that day; the 4 PM hour is open.”',
-      cta: 'Decline request',
+      title: 'Decline this request?', sub: 'The client will see your message.',
+      placeholder: 'Optional — e.g. “Fully booked that day; the 4 PM hour is open.”', cta: 'Decline request',
     });
     if (!r.ok) return;
     await store.updateBookingStatus(btn.dataset.decline, 'declined', r.msg);
-    toast('Declined.');
-    renderQueue(); renderTabs();
+    toast('Declined.'); renderQueue(); renderTabs();
   });
-  el.querySelectorAll('[data-withdraw]').forEach(btn => btn.onclick = async () => {
-    const r = await promptWithMessage({
-      title: 'Withdraw this booking?',
-      sub: 'It will be cancelled and the slot freed.',
-      placeholder: 'Optional note for the client',
-      cta: 'Withdraw booking',
-    });
-    if (!r.ok) return;
-    await store.updateBookingStatus(btn.dataset.withdraw, 'cancelled', r.msg);
-    toast('Withdrawn.');
-    renderQueue(); renderTabs();
+  el.querySelectorAll('[data-resolve]').forEach(btn => btn.onclick = async () => {
+    await store.resolveChange(btn.dataset.resolve); toast('Marked handled.'); renderQueue(); renderTabs();
   });
+  el.querySelectorAll('[data-openbk]').forEach(btn => btn.onclick = () => openEventSheet(btn.dataset.openbk, 'queue'));
+}
+
+/* set a fishing day-request's time (captain picks by the tide) */
+async function openSetTimeSheet(id) {
+  const b = (await store.listBookings()).find(x => x.id === id);
+  if (!b) return;
+  const c = await store.getClient(b.clientId);
+  const svc = svcById(b.serviceId);
+  const avail = await store.availableStaff(b.date);
+  const times = [];
+  for (let m = 5 * 60; m <= 15 * 60; m += 30) times.push(fromMin(m));
+  const durs = svc.durations || [240, 360];
+  const st = { start: null, dur: durs[0], staffId: null };
+  openSheet(`
+    <h2>Set the time</h2>
+    <div class="muted" style="margin:6px 0 2px">${esc(c.name)} · ${esc(c.boatName)} · ${esc(fmtDate(b.date))}</div>
+    ${b.notes ? `<div class="snote" style="margin-bottom:6px">“${esc(b.notes)}”</div>` : ''}
+    <h3 class="label">Start time</h3>
+    <div class="timechips" id="st-times">
+      ${times.map(t => `<button class="schip" data-t="${t}">${fmtTime(t)}</button>`).join('')}
+    </div>
+    <h3 class="label">Duration</h3>
+    <div class="timechips" id="st-durs">
+      ${durs.map((d, i) => `<button class="schip ${i === 0 ? 'on' : ''}" data-d="${d}">${durLabel(d)}</button>`).join('')}
+    </div>
+    <h3 class="label">Crew</h3>
+    <div class="staffchips" id="st-staff">
+      ${avail.map(s => `<button class="schip" data-s="${s.id}">${esc(s.name.split(' ')[0])}</button>`).join('')}
+      <button class="schip ghosty on" data-s="">Assign later</button>
+    </div>
+    <button class="btn" id="st-go" style="margin-top:18px">Confirm & notify client</button>`);
+  const pick = (sel, attr, set) => $(sel).querySelectorAll('[' + attr + ']').forEach(x => x.onclick = () => {
+    haptic(); set(x.getAttribute(attr));
+    $(sel).querySelectorAll('.schip').forEach(y => y.classList.toggle('on', y === x));
+  });
+  pick('st-times', 'data-t', v => st.start = v);
+  pick('st-durs', 'data-d', v => st.dur = Number(v));
+  pick('st-staff', 'data-s', v => st.staffId = v || null);
+  $('st-go').onclick = async () => {
+    if (!st.start) { toast('Pick a start time.'); return; }
+    haptic();
+    await store.setBookingTime(id, st.start, st.dur);
+    await store.updateBookingStatus(id, 'confirmed');
+    if (st.staffId) await store.assignBooking(id, st.staffId);
+    closeSheet(); toast('Time set — client notified.'); renderQueue(); renderTabs();
+  };
 }
 
 /* ================= view: management schedule ================= */
@@ -1641,10 +1868,10 @@ async function renderSched() {
   if (!schedDate || schedDate < todayStr()) schedDate = todayStr();
   const clients = await store.listClients();
   const staff = await store.listStaff();
+  const timeOff = await store.listTimeOff();
   const cById = id => clients.find(c => c.id === id) || { name: '?', boatName: '' };
   const stById = id => staff.find(s => s.id === id) || null;
 
-  // day chips with booking-count dots
   const chips = [];
   for (let i = 0; i < 7; i++) {
     const date = dstr(i);
@@ -1654,17 +1881,16 @@ async function renderSched() {
   }
   const dayBk = (await store.listBookings({ from: schedDate, to: schedDate }))
     .filter(b => ['pending', 'confirmed'].includes(b.status));
+  const timed = dayBk.filter(b => b.start);
+  const untimed = dayBk.filter(b => !b.start);
+  const offToday = timeOff.filter(t => t.date === schedDate).map(t => stById(t.staffId)).filter(Boolean);
 
-  const startM = toMin(DAY_START), endM = toMin(DAY_END);
-  const PX_H = 44;
+  const startM = toMin(DAY_START), endM = toMin(DAY_END), PX_H = 44;
   const height = ((endM - startM) / 60) * PX_H;
   const hours = [];
-  for (let m = startM; m <= endM; m += 60) {
-    hours.push(`<div class="hour" style="top:${((m - startM) / 60) * PX_H}px"><span>${fmtTime(fromMin(m))}</span></div>`);
-  }
-  // side-by-side nudge for overlapping blocks (pending vs pending can collide)
+  for (let m = startM; m <= endM; m += 60) hours.push(`<div class="hour" style="top:${((m - startM) / 60) * PX_H}px"><span>${fmtTime(fromMin(m))}</span></div>`);
   const placed = [];
-  const blocks = dayBk.map(b => {
+  const blocks = timed.map(b => {
     const top = ((toMin(b.start) - startM) / 60) * PX_H;
     const h = (b.durationMin / 60) * PX_H;
     const overlap = placed.filter(p => top < p.top + p.h && p.top < top + h).length;
@@ -1676,7 +1902,7 @@ async function renderSched() {
       ? (crew ? `<div class="s">⚓ ${esc(crew.name.split(' ')[0])}</div>` : `<div class="s"><span class="unas">⚠ unassigned</span></div>`)
       : '';
     return `
-      <div class="blk ${b.status}${awaitsClient(b) ? ' awaitc' : ''}" data-bk="${b.id}"
+      <div class="blk ${b.status}" data-bk="${b.id}"
            style="top:${top + 1}px;height:${Math.max(h - 3, 24)}px;border-left-color:${color};${overlap ? `left:${8 + overlap * 46}%;` : ''}">
         <div class="c">${esc(c.name)} · ${esc(c.boatName)}</div>
         <div class="s">${esc(svcById(b.serviceId).name)} · ${fmtRange(b.start, b.end)}</div>
@@ -1691,72 +1917,89 @@ async function renderSched() {
         const d = parseLocal(date);
         return `
         <button class="dchip ${i === 0 ? 'today' : ''} ${schedDate === date ? 'on' : ''} ${n ? 'hasdot' : ''}" data-sdate="${date}">
-          <div class="dow">${DOWS[d.getDay()]}</div>
-          <div class="num">${d.getDate()}</div>
-          <div class="dot"></div>
+          <div class="dow">${DOWS[d.getDay()]}</div><div class="num">${d.getDate()}</div><div class="dot"></div>
         </button>`;
       }).join('')}
     </div>
     <div class="card">
-      <div class="muted" style="margin-bottom:14px">${esc(fmtDate(schedDate))} · ${dayBk.length} booking${dayBk.length === 1 ? '' : 's'}</div>
+      <div class="muted" style="margin-bottom:12px">${esc(fmtDate(schedDate))} · ${dayBk.length} booking${dayBk.length === 1 ? '' : 's'}</div>
+      ${offToday.length ? `<div class="crewoff">Off today: ${offToday.map(s => esc(s.name.split(' ')[0])).join(', ')}</div>` : ''}
+      ${untimed.length ? `<div class="itemstrip">
+        ${untimed.map(b => {
+          const c = cById(b.clientId);
+          return `<button class="itemchip ${b.status}" data-bk="${b.id}" style="border-left-color:${CLIENT_COLORS[b.clientId] || 'var(--sea)'}">
+            <div class="ic-c">${esc(c.name.split(' ')[0])} · ${esc(svcById(b.serviceId).name)}</div>
+            <div class="ic-s">${esc(whenFull(b))}${b.assignedTo ? ' · ' + esc((stById(b.assignedTo) || {}).name.split(' ')[0]) : ''}</div>
+          </button>`;
+        }).join('')}
+      </div>` : ''}
       <div class="tl-wrap">
-        <div class="tl" style="height:${height}px">
-          ${hours.join('')}
-          ${blocks || ''}
-        </div>
+        <div class="tl" style="height:${height}px">${hours.join('')}${blocks || ''}</div>
       </div>
-      ${!dayBk.length ? `<div class="empty">Nothing scheduled this day.</div>` : ''}
+      ${!timed.length ? `<div class="empty">No timed bookings this day.</div>` : ''}
     </div>`;
-  el.querySelectorAll('[data-sdate]').forEach(c => {
-    c.onclick = () => { haptic(); schedDate = c.dataset.sdate; renderSched(); };
-  });
-  el.querySelectorAll('[data-bk]').forEach(blk => {
-    blk.onclick = () => { haptic(); openEventSheet(blk.dataset.bk); };
-  });
+  el.querySelectorAll('[data-sdate]').forEach(c => c.onclick = () => { haptic(); schedDate = c.dataset.sdate; renderSched(); });
+  el.querySelectorAll('[data-bk]').forEach(blk => blk.onclick = () => { haptic(); openEventSheet(blk.dataset.bk, 'sched'); });
 }
 
-/* event detail sheet — assign crew, see notes, cancel with message */
-async function openEventSheet(id) {
+/* event detail sheet — assign crew (days-off aware), set time, cancel, calendar */
+async function openEventSheet(id, from) {
   const b = (await store.listBookings()).find(x => x.id === id);
   if (!b) return;
   const c = await store.getClient(b.clientId);
   const staff = await store.listStaff();
   const svc = svcById(b.serviceId);
-  const chip = chipFor(b, 'management');
+  const chip = chipFor(b);
+  const crew = b.assignedTo ? staff.find(s => s.id === b.assignedTo) : null;
   const cancellable = b.status === 'pending' || b.status === 'confirmed';
+  const rerender = () => { if (from === 'queue') renderQueue(); else renderSched(); renderTabs(); };
+  // recent history on this boat
+  const history = (await store.listBookings({ clientId: b.clientId }))
+    .filter(x => displayStatus(x) === 'completed').slice(-3).reverse();
   openSheet(`
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
       <h2>${esc(svc.name)}</h2>
       <span class="badge ${chip.cls}">${esc(chip.label)}</span>
     </div>
     <div class="muted" style="margin-top:6px">${esc(c.name)} · ${esc(c.boatName)} · Slip ${esc(c.slip)}</div>
-    <div class="muted" style="margin-top:2px">${esc(fmtDate(b.date))} · ${fmtRange(b.start, b.end)}</div>
+    <div class="muted" style="margin-top:2px">${esc(fmtDate(b.date))} · ${esc(whenFull(b))}${b.addons && b.addons.provisioning ? ' · ＋ provisioning' : ''}</div>
+    ${b.createdBy === 'management' ? `<div class="faint" style="margin-top:4px">Booked by the firm${b.clientSeen ? '' : ' · client not yet notified in-app'}</div>` : ''}
     ${b.notes ? `<div class="snote" style="margin-top:8px">“${esc(b.notes)}”</div>` : ''}
-    ${b.statusNote ? `<div class="snote" style="margin-top:8px">Note: “${esc(b.statusNote)}”</div>` : ''}
+    ${b.changeRequested ? `<div class="snote" style="margin-top:8px;color:var(--warn)">Change requested: “${esc(b.statusNote || '')}”</div>` : ''}
+    ${b.timeTBD ? `<button class="btn" id="sheet-settime" style="margin-top:14px">Set the time</button>` : ''}
     <h3 class="label" style="margin-top:18px">Crew</h3>
     <div class="staffchips" id="sheet-staff">
-      ${staff.map(s => `<button class="schip ${b.assignedTo === s.id ? 'on' : ''}" data-st="${s.id}">${esc(s.name.split(' ')[0])}<span class="faint" style="font-weight:400"> · ${esc(s.title.split(' ')[0])}</span></button>`).join('')}
+      ${staff.map(s => {
+        const off = store.isOff(s.id, b.date);
+        return `<button class="schip ${b.assignedTo === s.id ? 'on' : ''} ${off ? 'disabled' : ''}" data-st="${s.id}" ${off ? 'disabled' : ''}>${esc(s.name.split(' ')[0])}${off ? ' · off' : ''}</button>`;
+      }).join('')}
       <button class="schip ghosty ${!b.assignedTo ? 'on' : ''}" data-st="">None</button>
     </div>
+    ${b.start ? `<div class="callinks" style="margin-top:14px">
+      <a class="callink" href="${gcalUrl(b, c, crew)}" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="callink" href="${icsHref(b, c, crew)}" download="captain-${esc(b.serviceId)}-${esc(b.date)}.ics">.ics</a>
+    </div>` : ''}
+    ${history.length ? `<h3 class="label" style="margin-top:18px">Recent on this boat</h3>
+      ${history.map(x => { const cr = x.assignedTo ? staff.find(s => s.id === x.assignedTo) : null;
+        return `<div class="snote" style="font-style:normal">${esc(fmtDate(x.date))} · ${esc(svcById(x.serviceId).name)}${cr ? ' · ' + esc(cr.name) : ''}</div>`; }).join('')}` : ''}
     ${cancellable ? `<button class="btn danger" id="sheet-cancel" style="margin-top:18px">Cancel this booking…</button>` : ''}`);
-  $('sheet-staff').querySelectorAll('[data-st]').forEach(ch => ch.onclick = async () => {
+  $('sheet-staff').querySelectorAll('[data-st]:not([disabled])').forEach(ch => ch.onclick = async () => {
     haptic();
     await store.assignBooking(id, ch.dataset.st || null);
     $('sheet-staff').querySelectorAll('.schip').forEach(x => x.classList.toggle('on', x === ch));
-    renderSched();
+    if (from === 'sched') renderSched();
   });
+  const stBtn = $('sheet-settime');
+  if (stBtn) stBtn.onclick = () => openSetTimeSheet(id);
   const cancelBtn = $('sheet-cancel');
   if (cancelBtn) cancelBtn.onclick = async () => {
     const r = await promptWithMessage({
-      title: 'Cancel this booking?',
-      sub: `${c.name} will see your message.`,
-      placeholder: 'Optional — e.g. “Small-craft advisory Saturday; let’s find you a better day.”',
-      cta: 'Cancel booking',
+      title: 'Cancel this booking?', sub: `${c.name} will see your message.`,
+      placeholder: 'Optional — e.g. “Small-craft advisory; let’s find a better day.”', cta: 'Cancel booking',
     });
     if (!r.ok) return;
     await store.updateBookingStatus(id, 'cancelled', r.msg);
-    toast('Cancelled.');
-    renderSched(); renderTabs();
+    closeSheet(); toast('Cancelled.'); rerender();
   };
 }
 
@@ -1765,8 +2008,7 @@ async function openEventSheet(id) {
   let y0 = null, pulling = false;
   const el = $('ptr');
   window.addEventListener('touchstart', e => {
-    if (window.scrollY <= 0) { y0 = e.touches[0].clientY; pulling = false; }
-    else y0 = null;
+    if (window.scrollY <= 0) { y0 = e.touches[0].clientY; pulling = false; } else y0 = null;
   }, { passive: true });
   window.addEventListener('touchmove', e => {
     if (y0 == null) return;
@@ -1776,7 +2018,7 @@ async function openEventSheet(id) {
   window.addEventListener('touchend', async () => {
     if (pulling) {
       el.classList.add('spin');
-      try { localStorage.removeItem(WX_KEY); } catch (e) {}
+      try { localStorage.removeItem(WX_KEY); localStorage.removeItem(TIDE_KEY); } catch (e) {}
       if (currentTab) await VIEWS[currentTab]();
       await renderTabs();
       setTimeout(() => { el.classList.remove('show', 'spin'); }, 350);
@@ -1798,7 +2040,6 @@ async function boot() {
 }
 boot();
 
-/* keep "today" honest across midnight / backgrounding */
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && currentTab) { VIEWS[currentTab](); renderTabs(); }
 });

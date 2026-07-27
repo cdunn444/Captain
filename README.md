@@ -9,41 +9,50 @@ confirms requests and runs the day's schedule from the same app.
 
 **For clients** (Home · Book · Trips · Settings):
 
-- **Home** — a daily brief: live marine weather for Nantucket Harbor
-  (Open-Meteo) drives a dynamic upsell ("Glass calm today — shall we ready
-  *Serendipity* for an evening cruise?"), plus today's bookings and a
-  schedule-scarcity nudge ("6–8 PM is spoken for, but 5–7 PM is still open").
-- **Book** — service tiles (charter, sunset cruise, fishing, lessons, cleaning,
-  provisioning, maintenance, tender & toys) → day picker → live availability
-  grid (booked slots are visible across all clients, so requests never collide)
-  → request → pending confirmation. After booking, a contextual cross-sell:
-  a charter offers provisioning, a fishing trip offers a post-trip detail.
-- **Trips** — upcoming requests with status chips (pending / proposed /
-  confirmed / declined), cancellation with an optional message to the crew,
-  past history, the assigned crew member on confirmed bookings ("Your captain —
-  James Doyle"), and one-tap **Add to calendar** (Google Calendar link or
-  Apple/.ics download).
+- **Home** — a boater's brief: live conditions for Nantucket Sound (Open-Meteo),
+  **tide times with rate of rise/fall** (NOAA), a link to the full NOAA nearshore
+  forecast, and one plain, informational line ("Light air and easy seas — good
+  stretch to be out"). Plus today's bookings and, when the firm schedules
+  something for you, a **"New from your captain"** card.
+- **Book** — each service has its own flow that fits how it actually works:
+  - **Charter / Lesson** — day → start time → duration → comments, booked against
+    a live availability grid (booked hours are visible across all clients, so
+    requests never collide). Charters can add **provisioning** with one toggle.
+  - **Fishing Charter** — pick a *day only*; the captain sets the exact time by
+    the tide and you're notified.
+  - **Cleaning** / **Provisioning** — pick a day and **morning or afternoon**
+    (no fussy duration), with a comment box for what needs attention.
+  - **Open / Close Boat** — open (optionally "by 10 AM") or close, with a
+    provisioning add-on.
+- **Trips** — upcoming and a **Service history** section (every past visit with
+  the crew who serviced the boat — "Serviced by James Doyle"). Status chips,
+  cancel-with-a-message, the assigned crew on confirmed trips, and one-tap
+  **Add to calendar** (Google Calendar or Apple/.ics).
 
 **For the firm** (switch to Management in Settings):
 
-- **Requests** — a queue of pending bookings across all clients. Confirming
-  expands into a crew picker, so accept-and-assign is one gesture. Below it:
-  bookings awaiting client confirmation (withdrawable), and a collapsed log of
-  recent cancellations with the client's stated reason.
-- **Schedule** — a 7-day harbor calendar with a per-day timeline of every
-  booking, color-coded by client, pending requests dashed, assigned crew on
-  each block (unassigned confirmed work is flagged). Tapping a block opens a
-  detail sheet to assign/reassign crew or cancel with a message.
-- **Book** — manual bookings for the white-glove path: a client calls or
-  stops by the dock, the firm enters the booking on their behalf (pick client
-  → service → time). It holds the slot immediately and the client is asked to
-  confirm in their app. Declines, cancels, and withdrawals all carry an
-  optional "why" shown to the other party.
+- **Requests** — pending client requests (Confirm expands into a crew picker,
+  so accept-and-assign is one gesture; crew who are off that day are greyed
+  out). Fishing day-requests get **Set time & confirm**. A **Change requested**
+  section surfaces firm bookings a client asked to adjust, and a collapsed log
+  of recent cancellations shows each stated reason.
+- **Schedule** — a 7-day harbor calendar. Timed bookings sit on the hour
+  timeline (color-coded by client, assigned crew on each block, unassigned work
+  flagged); half-day and day-request items ride a strip above it. Crew days off
+  are noted per day. Tapping anything opens a detail sheet to assign/reassign,
+  set a fishing time, add it to a calendar, or cancel with a message — plus the
+  boat's recent service history.
+- **Book** — manual bookings for the white-glove path (a client calls or stops
+  by the dock). The firm enters it on the client's behalf; it's **confirmed
+  immediately and holds the slot**, and the client is **notified** (not asked to
+  approve) — they can tap "Request a change" if the timing doesn't work.
+- **Team** (in Settings) — the crew roster with roles and descriptions; add or
+  remove employees and mark **days off** (which then block assignment and show
+  on the schedule).
 
-Weather rules are the upsell engine: rough water sells dockside detailing,
-rain sells provisioning, calm clear evenings sell sunset cruises, light chop
-sells fishing. Bookings created from an upsell carry an `upsellOf` reference —
-the conversion metric that matters when a real backend lands.
+The Home brief is a utility, not a sales engine: conditions and tides help the
+client decide when to be on the water, and booking-ahead visibility protects the
+firm from last-minute collisions.
 
 ## Running it
 
@@ -79,17 +88,31 @@ Weather is live (Open-Meteo, keyless, fetched client-side and cached for 30
 minutes; stale readings are served if the API is unreachable, and the app
 degrades to schedule-based upsells with no forecast at all).
 
+## Weather & tides data
+
+Conditions come from **Open-Meteo** (keyless, fetched in the browser). Tides come
+from **NOAA CO-OPS** (Tides & Currents, station 8449130 — Nantucket Island):
+next high/low, whether the tide is rising or falling, and an approximate rate.
+The "Full nearshore forecast" link goes to the **NWS** Nantucket Sound coastal
+waters page. All of it is keyless and fetched client-side, cached (30 min for
+conditions, 6 hr for tides), and degrades gracefully — a stale reading if the
+API is briefly unreachable, and the NOAA link as the guaranteed floor if tide
+data can't be fetched at all. Station and marina are config constants at the top
+of the script. (Note: NOAA/weather.gov are reachable from a real browser; the
+live tide fetch just needs a device on the open internet to confirm.)
+
 ## Roadmap: the backend phase
 
-Two headline features are blocked on shared data + a server (Supabase or
-Firebase slot in behind the existing `store` API):
+Blocked on shared data + a server (Supabase or Firebase slot in behind the
+existing `store` API):
 
 - **Push notifications** — "your booking was confirmed" on a locked phone.
-  Installed PWAs support Web Push on iOS (16.4+) and Android, so nothing in
-  the current build blocks it; it just needs a push server and real accounts.
-- **Two-way Google Calendar sync** — events that appear, update, and cancel
-  themselves in the client's calendar (OAuth + server-held tokens). Until
-  then, the per-booking Add-to-calendar links cover the everyday need.
+  Installed PWAs support Web Push on iOS (16.4+) and Android, so nothing in the
+  current build blocks it; it just needs a push server and real accounts.
+- **Set-and-forget personal calendars** — a subscribable, self-updating calendar
+  feed per client and crew member, so bookings appear and change in their own
+  calendar without opening the app (a hosted per-person feed + OAuth). The
+  per-booking Add-to-calendar links cover the everyday need until then.
 
 ## Layout
 
